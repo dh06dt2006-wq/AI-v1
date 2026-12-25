@@ -21,6 +21,8 @@ const files = [
   { f: 'hong-danh', t: 'Hồng Danh Bửu Sám', src: 'Nghi thức lễ 88 đức Phật, Bất Động soạn, theo Chư Kinh Nhật Tụng Tập Yếu 諸經日誦集要, Gia Hưng tạng J.B044 (CBETA)', st: AM + ' Tên các phần do thư viện đặt.' },
   { f: 'bat-nha-va-ke-pho-mon', t: 'Bát Nhã Tâm Kinh và kệ Phổ Môn', src: 'Bát Nhã Ba La Mật Đa Tâm Kinh 般若波羅蜜多心經, Huyền Trang dịch, T251; kệ trùng tụng phẩm Phổ Môn, kinh Pháp Hoa, T262 (CBETA)', st: AM,
     s: [{ ...data['bat-nha'][0], h: 'Bát Nhã Tâm Kinh', han: '般若波羅蜜多心經' }, { ...data['pho-mon-ke'][0], h: 'Kệ Phổ Môn', han: '觀世音菩薩普門品' }] },
+  { f: 'ke-chu-ngan', t: 'Các bài kệ, chú và văn ngắn', src: 'CBETA, ghi riêng ở từng bài', st: 'Phiên âm và nghĩa chưa có người thẩm định; phần nghĩa do máy (AI) soạn. Chỗ bản tụng khác bản khắc được ghi dưới chữ Hán. Chữ âm của các bài chú có thể khác đôi chút giữa các chùa.', s: data['bai-ngan'] },
+  { f: 'phap-cu-tu-bi-phuoc-duc', t: 'Pháp Cú, kinh Từ Bi, kinh Phước Đức', goc: 'Pāli', src: 'Dhammapada; Sutta Nipāta 1.8 (Mettasutta) và 2.4 (Maṅgalasutta), bản Mahāsaṅgīti. Bản tiếng Anh của Bhikkhu Sujato (CC0). Cả hai lấy từ SuttaCentral', st: 'Bản dịch tiếng Việt do máy (AI) soạn từ bản Pāli, có xem bản tiếng Anh, chưa có người thẩm định.', s: data.pali },
 ];
 const run = (text, o = {}) => new TextRun({ text, font: FONT, ...o });
 const hanRun = (text, size = 26) => run(text, { size, language: { value: 'vi-VN', eastAsia: 'zh-TW' } });
@@ -29,14 +31,21 @@ const cell = (kids, w, o = {}) => new TableCell({ width: { size: w, type: WidthT
 const text = s => s.split('\n').map(l => p(l));
 const border = { style: 'single', size: 4, color: '8C8C8C' };
 const borders = { top: border, bottom: border, left: border, right: border, insideHorizontal: border, insideVertical: border };
+function tablePali(rows) {
+  const cols = [900, 3900, 3500, 4000, 2538], names = ['Mã', 'Pāli', 'Tiếng Anh (Sujato)', 'Bản dịch', 'Ý kiến, sửa'];
+  return new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: cols, layout: TableLayoutType.FIXED, borders, rows: [
+    new TableRow({ tableHeader: true, cantSplit: true, children: names.map((n, i) => cell([p([run(n, { bold: true })])], cols[i], { shading: { type: ShadingType.CLEAR, color: 'auto', fill: 'EFE6D6' } })) }),
+    ...rows.map(r => new TableRow({ cantSplit: r.viet.length < 900, children: [cell([p([run(r.ma, { size: 19, color: '444444' })])], cols[0]), cell(text(r.pali), cols[1]), cell(text(r.anh), cols[2]), cell(text(r.viet), cols[3]), cell([p('')], cols[4])] }))] });
+}
 function table(rows, am) {
+  if ('pali' in rows[0]) return tablePali(rows);
   const cols = am ? [1000, 3300, 3950, 3950, 2638] : [1050, 4500, 5750, 3538];
   const names = am ? ['Mã', 'Chữ Hán', 'Phiên âm', 'Nghĩa', 'Ý kiến, sửa'] : ['Mã', 'Chữ Hán', 'Bản dịch', 'Ý kiến, sửa'];
   const head = new TableRow({ tableHeader: true, cantSplit: true, children: names.map((n, i) => cell([p([run(n, { bold: true })])], cols[i], { shading: { type: ShadingType.CLEAR, color: 'auto', fill: 'EFE6D6' } })) });
   return new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: cols, layout: TableLayoutType.FIXED, borders,
     rows: [head, ...rows.map(r => {
       const c = [cell([p([run(r.ma, { size: 19, color: '444444' })])], cols[0]),
-        cell(r.han ? r.han.split('\n').map(l => p([hanRun(l)])) : [p([run('(câu niệm thêm, không có trong bản chữ Hán)', { italics: true, size: 20 })])], cols[1]),
+        cell(r.han ? [...r.han.split('\n').map(l => p([hanRun(l)])), ...(r.ghi ? [p([run(r.ghi, { italics: true, size: 19, color: '444444' })])] : [])] : [p([run('ghi' in r ? '' : '(câu niệm thêm, không có trong bản chữ Hán)', { italics: true, size: 20 })])], cols[1]),
         cell(text(r.viet), cols[2])];
       if (am) c.push(cell(r.nghia ? text(r.nghia) : [p('')], cols[3]));
       c.push(cell([p('')], cols.at(-1)));
@@ -51,14 +60,14 @@ const li = s => p(s, { numbering: { reference: 'so', level: 0 }, spacing: { afte
     const first = secs.flatMap(s => s.rows).find(r => r.ma).ma;
     const kids = [
       new Paragraph({ heading: HeadingLevel.TITLE, children: [run(x.t)] }),
-      p([run('Bản đối chiếu chữ Hán với bản dịch, dùng để thẩm định' + (x.sub ? '. ' + x.sub + '.' : '.'))], { spacing: { after: 160 } }),
-      p([run('Nguồn chữ Hán: ', { bold: true }), run(x.src + '.')], { spacing: { after: 80 } }),
+      p([run(`Bản đối chiếu ${x.goc || 'chữ Hán'} với bản dịch, dùng để thẩm định` + (x.sub ? '. ' + x.sub + '.' : '.'))], { spacing: { after: 160 } }),
+      p([run(`Nguồn ${x.goc || 'chữ Hán'}: `, { bold: true }), run(x.src + '.')], { spacing: { after: 80 } }),
       p([run('Tình trạng: ', { bold: true }), run(x.st)], { spacing: { after: 160 } }),
       p([run('Cách ghi ý kiến', { bold: true })], { spacing: { after: 60 }, keepNext: true }),
       li('Ghi vào cột cuối, bằng tay trên bản in hoặc gõ thẳng vào tệp. Đoạn nào đã đúng thì để trống.'),
       li('Có thể sửa thẳng trong cột bản dịch, nếu bật Theo dõi thay đổi (Review, Track Changes) để thấy được chỗ sửa.'),
       li(`Khi trao đổi riêng, xin nhắc mã đoạn ở cột đầu, ví dụ ${first}.`),
-      li('Chữ Hán được máy cắt cho khớp từng đoạn dịch. Nếu ranh giới lệch một câu, phần còn lại nằm ở đoạn liền trước hoặc liền sau. Trong kệ, thứ tự câu có thể đảo theo tiếng Việt.'),
+      ...(x.goc ? [] : [li('Chữ Hán được máy cắt cho khớp từng đoạn dịch. Nếu ranh giới lệch một câu, phần còn lại nằm ở đoạn liền trước hoặc liền sau. Trong kệ, thứ tự câu có thể đảo theo tiếng Việt.')]),
       p([run('Người thẩm định: ', { bold: true }), run('.'.repeat(70) + '   '), run('Ngày: ', { bold: true }), run('.'.repeat(30))], { spacing: { before: 240, after: 200 } }),
     ];
     for (const s of secs) {
@@ -66,7 +75,7 @@ const li = s => p(s, { numbering: { reference: 'so', level: 0 }, spacing: { afte
       let buf = [];
       const flush = () => { if (buf.length) kids.push(table(buf, am)); buf = []; };
       for (const r of s.rows) {
-        if (r.n) { flush(); kids.push(p([run('Lời dẫn của thư viện, không có trong kinh: ' + r.n, { italics: true })], { spacing: { before: 100, after: 120 }, keepNext: true })); } else buf.push(r);
+        if (r.n) { flush(); kids.push(p([run((secs === data['bai-ngan'] ? '' : 'Lời dẫn của thư viện, không có trong kinh: ') + r.n, { italics: true })], { spacing: { before: 100, after: 120 }, keepNext: true })); } else buf.push(r);
       }
       flush();
     }

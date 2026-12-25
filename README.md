@@ -5,7 +5,7 @@ Thư viện kinh Phật tiếng Việt và thời khóa tụng niệm hằng ng�
 - Kế hoạch, nguồn và hiện trạng: [KE-HOACH.md](KE-HOACH.md)
 - Kinh văn: `content/kinh/`, `content/nghi-thuc/`
 - Thứ tự các bài trong từng nghi thức: `content/nghi-thuc.json`
-- Bản đối chiếu chữ Hán với bản dịch để thẩm định: `tham-dinh/` (Word; dữ liệu ghép đoạn ở `doi-chieu.json`, dựng lại bằng `node scripts/tham-dinh.cjs`, cần gói `docx`)
+- Bản đối chiếu nguyên văn (Hán, Pāli) với bản dịch để thẩm định: `tham-dinh/` (Word; dữ liệu ghép đoạn ở `doi-chieu.json`, dựng lại bằng `node scripts/tham-dinh.cjs`, cần gói `docx`). Khi nhận lại tệp đã ghi, `python3 scripts/doc-y-kien.py tệp.docx` in ra các đoạn có ý kiến hoặc có sửa
 - Ứng dụng: `site/`
 
 ## Chạy
