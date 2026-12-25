@@ -49,7 +49,7 @@ const audio = JSON.parse(readFileSync(join(root, 'content/am-thanh.json'), 'utf8
 for (const [id, a] of Object.entries(audio.texts)) {
   const t = texts.find(t => t.id === id) || fail(`âm thanh: không có bài ${id}`);
   if (t.chapters !== !!a.chapters || (a.chapters && a.chapters.length !== t.blocks.filter(b => b.h).length)) fail(`âm thanh ${id}: số phẩm không khớp`);
-  for (const [f, from, to] of a.chapters ? a.chapters.flat() : a.parts) if (!f.endsWith('.mp3') || !(from >= 0 && to > from)) fail(`âm thanh ${id}: mốc thời gian sai`);
+  for (const [f, from, to] of a.chapters ? a.chapters.flat() : a.parts) if (!audio.sizes[f] || !(from >= 0 && to > from)) fail(`âm thanh ${id}: tệp chưa có dung lượng hoặc mốc thời gian sai`);
 }
 
 writeFileSync(join(root, 'site/data.json'), JSON.stringify({ texts, rites, audio }));

@@ -33,7 +33,7 @@ kind: hanviet
 ---
 ## Tiếng tụng
 
-`content/am-thanh.json` ghi bài nào có tiếng tụng, phát từ tệp nào, từ giây nào đến giây nào. App phát thẳng từ Internet Archive nên cần có mạng.
+`content/am-thanh.json` ghi bài nào có tiếng tụng, phát từ tệp nào, từ giây nào đến giây nào. App phát thẳng từ Internet Archive; ở mục **Tệp trên máy** của mỗi bài, người dùng tải được bản tụng về để nghe khi mất mạng, hoặc gắn tệp âm thanh của mình. Các tệp này chỉ nằm trong trình duyệt trên máy đó (IndexedDB), không gửi đi đâu.
 
 Bản ghi do Thầy Thích Thông Lai tụng tại chùa Tầm Nguyên (Renton, Hoa Kỳ), [đăng trên Internet Archive](https://archive.org/details/Tung.Kinh) theo giấy phép [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/deed.vi): phải ghi nguồn, không dùng để kinh doanh, bản sửa đổi phải giữ cùng giấy phép. Chỉ thêm bản ghi có giấy phép cho dùng lại.
 

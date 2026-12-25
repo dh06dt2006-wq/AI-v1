@@ -75,12 +75,93 @@ const wood = () => tone([[330, .5, 1], [520, .2, .6], [890, .08, .3]], .14);
 const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const track = (id, n) => { const a = audio.texts[id]; return a ? (a.chapters ? a.chapters[n - 1] : a.parts) || null : null; };
 const total = ps => ps.reduce((s, p) => s + p[2] - p[1], 0);
-const listen = (id, n = 0) => {
-  const ps = track(id, n); if (!ps) return '';
-  const a = audio.texts[id], t = total(ps), long = t < 60 ? `${t} giây` : `${Math.round(t / 60)} phút`;
-  return `<div class="listen">${ART ? `<a class="btn" href="${audio.page}" target="_blank" rel="noopener">Nghe tụng trên Internet Archive</a>`
-    : `<button data-play="${id}" data-n="${n}">Nghe tụng${a.title ? ' ' + a.title : ''}, ${long}</button>`}<p class="src">${a.note ? a.note + ' ' : ''}${esc(audio.by)}. <a href="${audio.page}" target="_blank" rel="noopener">Nguồn</a>, giấy phép <a href="${audio.licenseUrl}" target="_blank" rel="noopener">${audio.license}</a>.</p></div>`;
+const mb = n => n < 1e6 ? 'dưới 1 MB' : `${Math.round(n / 1e6)} MB`;
+const long = t => t < 60 ? `${Math.round(t)} giây` : `${Math.round(t / 60)} phút`;
+
+/* Tệp trên máy, giữ trong IndexedDB: "tep:bai-n" là tệp người dùng chọn, "mp3:ten" là bản đã tải về */
+let db = null; const disk = new Map(), getting = new Map();
+const ask = r => new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+const openDisk = async () => {
+  if (ART || !window.indexedDB) return;
+  try {
+    const r = indexedDB.open('kinh-tung', 1); r.onupgradeneeded = () => r.result.createObjectStore('tep', { keyPath: 'key' });
+    const d = await Promise.race([ask(r), new Promise((_, no) => setTimeout(no, 3000))]);
+    for (const f of await ask(d.transaction('tep').objectStore('tep').getAll())) disk.set(f.key, f);
+    db = d;
+  } catch {}
 };
+const write = fn => new Promise((ok, no) => { const t = db.transaction('tep', 'readwrite'); fn(t.objectStore('tep')); t.oncomplete = ok; t.onerror = t.onabort = () => no(t.error); });
+async function keep(f) { navigator.storage?.persist?.().catch(() => {}); await write(s => s.put(f)); toss(f.key); disk.set(f.key, f); }
+function toss(key) { const f = disk.get(key); if (now && f?.url && au.dataset.url === f.url) shut(); if (f?.url) URL.revokeObjectURL(f.url); disk.delete(key); }
+async function drop(key) { await write(s => s.delete(key)); toss(key); }
+const link = f => f.url ||= URL.createObjectURL(f.blob);
+const why = e => e?.name === 'QuotaExceededError' ? 'Máy không còn đủ chỗ trống.' : 'Chưa lưu được vào máy. Xin thử lại.';
+const mine1 = (id, n) => `tep:${id}-${n}`;
+const lacks = ps => [...new Set(ps.map(p => p[0]))].filter(f => !disk.has('mp3:' + f));
+
+function measure(blob) { // độ dài tệp; bản ghi của trình duyệt có thể chưa ghi sẵn độ dài
+  return new Promise((ok, no) => {
+    const a = new Audio(), u = URL.createObjectURL(blob), end = f => { clearTimeout(t); a.removeAttribute('src'); URL.revokeObjectURL(u); f(); };
+    const t = setTimeout(() => end(no), 15000), see = () => { if (Number.isFinite(a.duration) && a.duration > 0) { const d = a.duration; end(() => ok(d)); } else a.currentTime = 1e7; };
+    a.onloadedmetadata = see; a.ondurationchange = () => Number.isFinite(a.duration) && see(); a.onerror = () => end(no); a.preload = 'metadata'; a.src = u;
+  });
+}
+async function pick(id, n, file) {
+  let dur; try { dur = await measure(file); } catch { return 'Máy không đọc được tệp này. Xin chọn tệp âm thanh khác, ví dụ MP3 hoặc M4A.'; }
+  try { await keep({ key: mine1(id, n), blob: file, name: file.name, dur }); } catch (e) { return why(e); }
+  return 'Đã lưu tệp vào máy này.';
+}
+async function fetchAll(id, n, tell) {
+  const need = lacks(track(id, n)), all = need.reduce((s, f) => s + audio.sizes[f], 0); let got = 0;
+  try {
+    for (const f of need) {
+      const r = await fetch(audio.base + f); if (!r.ok) throw 0;
+      const rd = r.body.getReader(), bits = []; let len = 0;
+      for (let x; !(x = await rd.read()).done;) { bits.push(x.value); len += x.value.length; tell(`Đang tải ${Math.min(99, Math.floor((got + len) / all * 100))}%. Xin giữ trang này mở.`); }
+      if (len !== audio.sizes[f]) throw 0;
+      got += len; await keep({ key: 'mp3:' + f, blob: new Blob(bits, { type: 'audio/mpeg' }), name: f });
+    }
+    return 'Đã tải xong, nghe được khi mất mạng.';
+  } catch (e) { return e?.name ? (e.name === 'TypeError' ? 'Mất kết nối khi đang tải. Xin thử lại.' : why(e)) : 'Tải chưa trọn. Xin thử lại.'; }
+}
+
+// full: ở trang đọc bài thì có thêm phần tệp trên máy
+const listen = (id, n = 0, full = false) => {
+  const ps = track(id, n), own = disk.get(mine1(id, n)), a = audio.texts[id];
+  if (!ps && !own && !(full && db)) return '';
+  const at = `data-id="${id}" data-n="${n}"`, busy = getting.get(`${id}-${n}`), miss = ps ? lacks(ps) : [];
+  return `<div class="listen" ${at}>`
+    + (own ? `<button data-play="own" ${at}>Nghe tệp của bạn, ${long(own.dur)}</button>` : '')
+    + (ps && (!own || full) ? (ART ? `<a class="btn" href="${audio.page}" target="_blank" rel="noopener">Nghe tụng trên Internet Archive</a>`
+      : `<button data-play="mau" ${at}>Nghe tụng${a.title ? ' ' + a.title : ''}, ${long(total(ps))}</button>`)
+      + `<p class="src">${a.note ? a.note + ' ' : ''}${esc(audio.by)}. <a href="${audio.page}" target="_blank" rel="noopener">Nguồn</a>, giấy phép <a href="${audio.licenseUrl}" target="_blank" rel="noopener">${audio.license}</a>.</p>` : '')
+    + (full && db ? `<details${busy ? ' open' : ''}><summary>Tệp trên máy</summary>`
+      + (ps ? miss.length ? `<button data-get${busy ? ' disabled' : ''}>Tải bản tụng về máy, ${mb(miss.reduce((s, f) => s + audio.sizes[f], 0))}</button>` : '<p>Bản tụng đã ở trên máy, nghe được khi mất mạng.</p>' : '')
+      + (own ? `<p>Tệp của bạn: ${esc(own.name)}</p>` : '')
+      + `<div class="row l"><label class="btn file">${own ? 'Đổi tệp khác' : 'Chọn tệp tụng của bạn'}<input type="file" accept="audio/*,.mp3,.m4a,.aac,.ogg,.wav"></label>${own ? '<button data-drop>Bỏ tệp này</button>' : ''}</div>`
+      + `<p class="src">Tệp bạn chọn chỉ lưu trên máy này, không gửi đi đâu.</p><p class="note" role="status">${esc(busy || '')}</p></details>` : '')
+    + '</div>';
+};
+const box = (id, n) => $('art').querySelector(`.listen[data-id="${id}"][data-n="${n}"]`);
+function redraw(id, n, msg) {
+  const el = box(id, n); if (!el || !el.querySelector('details')) return;
+  el.outerHTML = listen(id, n, true); const d = box(id, n).querySelector('details'); d.open = true; d.querySelector('.note').textContent = msg;
+}
+async function get(id, n) {
+  const k = `${id}-${n}`; if (getting.has(k)) return;
+  const tell = m => { getting.set(k, m); const p = box(id, n)?.querySelector('.note'); if (p && p.textContent !== m) p.textContent = m; };
+  getting.set(k, 'Đang tải…'); redraw(id, n, 'Đang tải…');
+  const m = await fetchAll(id, n, tell); getting.delete(k); redraw(id, n, m);
+}
+function shelf() { // danh sách tệp trên máy ở trang Thời khóa riêng
+  $('disk').hidden = !db; if (!db) return;
+  const fs = [...disk.values()], label = f => {
+    if (f.key.startsWith('mp3:')) return 'Bản tụng tải về: ' + f.name.replace(/\.mp3$/, '').replace(/\./g, ' ');
+    const [, id, n] = f.key.match(/^tep:(.+)-(\d+)$/); return `${T[id] ? T[id].title : id}${+n && T[id] ? ', ' + (chaps(T[id])[n - 1]?.h || '') : ''}: ${f.name}`;
+  };
+  $('files').innerHTML = fs.map(f => `<li><span>${esc(label(f))}, ${mb(f.blob.size)}</span><button data-key="${esc(f.key)}">Xóa</button></li>`).join('') || '<li class="sub">Chưa có tệp nào. Mở một bài rồi chọn mục Tệp trên máy.</li>';
+  $('disksum').textContent = fs.length ? `Tổng cộng ${mb(fs.reduce((s, f) => s + f.blob.size, 0))}. Phần sao lưu bên dưới không gồm các tệp này.` : '';
+}
 let au, now = null; // now: { id, n, ps, k } với k là đoạn đang phát
 const before = () => total(now.ps.slice(0, now.k));
 const say = m => { $('pmsg').textContent = m; $('pmsg').hidden = !m; };
@@ -94,7 +175,7 @@ function paint() {
   $('pseek').setAttribute('aria-valuetext', $('ptime').textContent);
 }
 function part(k, sec, go = true) {
-  const p = now.ps[k], url = audio.base + p[0]; now.k = k; now.want = sec; say('');
+  const p = now.ps[k], f = disk.get(p[0]) || disk.get('mp3:' + p[0]), url = f ? link(f) : audio.base + p[0]; now.k = k; now.want = sec; say('');
   if (au.dataset.url !== url || au.error) { au.dataset.url = url; au.src = `${url}#t=${sec}`; }
   else if (au.readyState) { au.currentTime = sec; now.want = null; }
   if (go) au.play().catch(e => { if (e.name === 'NotAllowedError') say('Bấm Phát để nghe.'); });
@@ -109,7 +190,7 @@ function setup() {
   au.onloadedmetadata = () => { if (now?.want != null) { if (Math.abs(au.currentTime - now.want) > 1) au.currentTime = now.want; now.want = null; } };
   au.onplay = au.onpause = paint;
   au.onwaiting = () => say('Đang tải tiếng tụng…'); au.onplaying = () => { say(''); paint(); };
-  au.onerror = () => { if (now) { now.want ??= Math.max(now.ps[now.k][1], now.pos ?? 0); say('Không tải được tiếng tụng. Xin kiểm tra mạng rồi bấm Phát lại.'); au.pause(); paint(); } };
+  au.onerror = () => { if (now) { now.want ??= Math.max(now.ps[now.k][1], now.pos ?? 0); say((au.src.startsWith('blob:') ? 'Không đọc được tệp trên máy. Xin chọn lại tệp.' : 'Không tải được tiếng tụng. Xin kiểm tra mạng rồi bấm Phát lại.')); au.pause(); paint(); } };
   au.onended = () => { if (au.ended && now?.want == null) next(); };
   au.ontimeupdate = () => { if (!now || now.want != null || au.seeking) return; if (au.currentTime >= now.ps[now.k][2]) next(); else paint(); };
 }
@@ -118,12 +199,13 @@ function next() {
   if (now.k < now.ps.length - 1) return part(now.k + 1, now.ps[now.k + 1][1]);
   au.pause(); part(0, now.ps[0][1], false); say('Đã hết bài.');
 }
-function play(id, n) {
+function play(id, n, mode) {
   if (!au) setup();
-  now = { id, n, ps: track(id, n), k: 0 };
-  const name = audio.texts[id].title || T[id].title + (n ? ', ' + chaps(T[id])[n - 1].h : '');
+  const own = mode === 'own' && disk.get(mine1(id, n));
+  now = { id, n, ps: own ? [[own.key, 0, own.dur]] : track(id, n), k: 0 };
+  const name = !own && audio.texts[id].title || T[id].title + (n ? ', ' + chaps(T[id])[n - 1].h : '');
   $('ptitle').textContent = name; $('pseek').max = total(now.ps); $('player').hidden = false; document.body.classList.add('playing');
-  if ('mediaSession' in navigator && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: name, artist: audio.by });
+  if ('mediaSession' in navigator && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: name, artist: own ? own.name : audio.by });
   part(0, now.ps[0][1]);
 }
 function shut() { now = null; au.pause(); $('player').hidden = true; document.body.classList.remove('playing'); }
@@ -243,12 +325,12 @@ function read({ kind, id, o, n }) {
   const cs = chaps(o), base = `#kinh-${id}`;
   if (n) {
     const c = cs[n - 1];
-    $('art').innerHTML = `<header><p><a href="${base}">${esc(o.title)}, mục lục</a></p><h1>${esc(c.h)}</h1>${src(o)}${listen(id, n)}</header>${body(c.blocks.slice(1), c.from + 1)}
+    $('art').innerHTML = `<header><p><a href="${base}">${esc(o.title)}, mục lục</a></p><h1>${esc(c.h)}</h1>${src(o)}${listen(id, n, true)}</header>${body(c.blocks.slice(1), c.from + 1)}
       <div class="turn">${n > 1 ? `<a class="btn" href="${base}-${n - 1}">Phẩm trước</a>` : ''}${n < cs.length ? `<a class="btn main" href="${base}-${n + 1}">Sang ${esc(cs[n].h)}</a>` : `<a class="btn" href="${base}">Về mục lục</a>`}</div>`;
     return;
   }
   const fav = store.get('fav', []).includes(id);
-  $('art').innerHTML = `<header><h1>${esc(o.title)}</h1>${o.about ? `<p>${esc(o.about)}</p>` : ''}${src(o)}<div class="row l"><button id="fav" aria-pressed="${fav}">${fav ? 'Đã lưu' : 'Lưu bài này'}</button>${cs && n === null ? `<a class="btn" href="${base}-0">Đọc liền trọn bộ, khoảng ${mins(o.blocks)} phút</a>` : ''}</div>${cs ? '' : listen(id)}${!cs && o.blocks.filter(b => b.h).length > 2 ? `<ul class="toc">${minis(o.blocks, 0)}</ul>` : ''}</header>`
+  $('art').innerHTML = `<header><h1>${esc(o.title)}</h1>${o.about ? `<p>${esc(o.about)}</p>` : ''}${src(o)}<div class="row l"><button id="fav" aria-pressed="${fav}">${fav ? 'Đã lưu' : 'Lưu bài này'}</button>${cs && n === null ? `<a class="btn" href="${base}-0">Đọc liền trọn bộ, khoảng ${mins(o.blocks)} phút</a>` : ''}</div>${cs ? '' : listen(id, 0, true)}${!cs && o.blocks.filter(b => b.h).length > 2 ? `<ul class="toc">${minis(o.blocks, 0)}</ul>` : ''}</header>`
     + (cs && n === null ? `<ol class="chaps">${cs.map((c, i) => `<li><a href="${base}-${i + 1}"><b>${esc(c.h)}</b>${c.sum ? `<span>${esc(c.sum)}</span>` : ''}<small>khoảng ${mins(c.blocks)} phút</small></a></li>`).join('')}</ol>` : body(o.blocks));
   $('fav').onclick = () => {
     const f = store.get('fav', []), on = !f.includes(id);
@@ -298,7 +380,7 @@ function mine() {
   const w = store.get('week', WEEK);
   $('myweek').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => `<label>${DAYS[d]}<select data-w="${d}">${options(R[w[d]] ? w[d] : WEEK[d])}</select></label>`).join('');
   $('time').value = store.get('time', '05:30'); remind(); items();
-  $('ics').hidden = $('icsnote').hidden = ART;
+  $('ics').hidden = $('icsnote').hidden = ART; shelf();
   $('bak').value = JSON.stringify(Object.fromEntries(Object.keys(VALID).map(k => [k, store.get(k, null)]).filter(x => x[1] !== null))); $('bakmsg').textContent = '';
 }
 
@@ -387,6 +469,7 @@ $('pplay').onclick = () => { if (!au.paused) au.pause(); else if (au.error) part
 $('pseek').oninput = e => { now.drag = true; $('ptime').textContent = `${clock(+e.target.value)} / ${clock(total(now.ps))}`; };
 $('pseek').onchange = e => { now.drag = false; seek(+e.target.value, !au.paused); };
 $('pshut').onclick = shut;
+addEventListener('beforeunload', e => { if (getting.size) e.preventDefault(); });
 $('less').onclick = () => size(-2); $('more').onclick = () => size(2);
 $('mean').onclick = () => mean($('mean').getAttribute('aria-pressed') !== 'true');
 $('auto').onclick = () => raf ? stop() : start();
@@ -398,11 +481,18 @@ $('mo').onclick = () => { mo = !mo; store.set('mo', mo); setMo(); };
 $('q').oninput = list;
 $('art').addEventListener('click', e => {
   if (e.target.closest('.bell')) bell();
-  const p = e.target.closest('[data-play]'); if (p) play(p.dataset.play, +p.dataset.n);
+  const p = e.target.closest('[data-play]'); if (p) return play(p.dataset.id, +p.dataset.n, p.dataset.play);
+  const l = e.target.closest('.listen'), id = l?.dataset.id, n = +l?.dataset.n;
+  if (e.target.closest('[data-get]')) get(id, n);
+  if (e.target.closest('[data-drop]')) drop(mine1(id, n)).then(() => redraw(id, n, 'Đã bỏ tệp.'), () => redraw(id, n, 'Chưa bỏ được tệp. Xin thử lại.'));
   const to = e.target.closest('[data-to]');
   if (to) { e.preventDefault(); ($(to.dataset.to) || at(to.dataset.to)).scrollIntoView(); }
 });
 $('art').addEventListener('change', e => {
+  if (e.target.type === 'file') {
+    const { id, n } = e.target.closest('.listen').dataset, f = e.target.files[0]; if (!f) return;
+    redraw(id, +n, 'Đang lưu tệp…'); pick(id, +n, f).then(m => redraw(id, +n, m)); return;
+  }
   const id = e.target.dataset.turn; if (!id) return;
   const sel = e.target.id; setTurn(id, +e.target.value); read(target(location.hash)); $(sel).focus({ preventScroll: true }); $(sel).scrollIntoView({ block: 'center' });
 });
@@ -412,6 +502,11 @@ $('home').addEventListener('click', e => {
 });
 for (const [id, n] of [['prev', -1], ['next', 1]]) $(id).onclick = () => { month = new Date(month.getFullYear(), month.getMonth() + n, 1); calendar(); };
 
+$('files').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Bấm lần nữa để xóa'; return; }
+  drop(b.dataset.key).then(shelf, () => { $('disksum').textContent = 'Chưa xóa được. Xin thử lại.'; });
+};
 $('own').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.ed) { edit(own().find(r => r.id === b.dataset.ed)); $('edname').focus(); }
@@ -450,7 +545,7 @@ $('bakcopy').onclick = async () => {
 };
 $('bakload').onclick = () => { $('bakmsg').textContent = restore($('bak').value); };
 
-fetch('data.json').then(r => r.json()).then(d => {
+Promise.all([fetch('data.json').then(r => r.json()), openDisk()]).then(([d]) => {
   ({ texts, rites, audio } = d);
   T = Object.fromEntries(texts.map(t => [t.id, t])); index();
   prefs(); list(); route();

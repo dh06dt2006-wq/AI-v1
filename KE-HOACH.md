@@ -55,7 +55,7 @@ Ngày âm lịch được ưu tiên hơn ngày trong tuần. Người dùng đ�
 - Đọc tiếp chỗ dang dở, lưu bài, tìm không dấu tới đúng đoạn
 - Chuông, mõ, đếm niệm Phật, tự cuộn, cỡ chữ, ẩn hiện nghĩa
 - Soạn nghi thức riêng, đổi lịch tuần, nhắc giờ bằng lịch điện thoại, sao lưu và khôi phục
-- Nghe tụng mẫu 12 bài, trong đó Kinh Địa Tạng đủ 13 phẩm (cần có mạng)
+- Nghe tụng mẫu 12 bài, trong đó Kinh Địa Tạng đủ 13 phẩm (tải về máy để nghe khi mất mạng), gắn tệp tụng của mình vào bất kỳ bài nào
 - Đọc khi mất mạng (bản đặt trên web riêng)
 
 ## Các bước tiếp theo

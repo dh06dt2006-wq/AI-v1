@@ -116,8 +116,8 @@ nav label{position:absolute;inset:100% 0 auto;width:auto;background:var(--pond);
 select,textarea,#edname,#time{width:100%;max-width:100%;min-height:46px;padding:8px 12px;border:1px solid var(--soft);border-radius:10px;background:var(--bg);color:inherit;font:inherit;font-size:16px}
 #time{width:auto}article>label,form>label{display:block;margin-top:16px}section>label{display:block;margin-top:14px}
 #mine article{font-size:16px}#mine h2{margin-bottom:10px}
-#own,#editems{list-style:none;margin:0;padding:0}
-#own li,#editems li{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding:6px 0}#own a,#editems span{flex:1}
+#own,#editems,#files{list-style:none;margin:0;padding:0}
+#own li,#editems li,#files li{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding:6px 0}#own a,#editems span,#files span{flex:1;overflow-wrap:anywhere}
 #editems{margin-top:14px}#editems button{padding:0 14px}button:disabled{opacity:.4;cursor:default}
 .row.l select{flex:1;width:auto}
 #myweek label{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:10px;margin-top:8px;color:inherit}
@@ -133,3 +133,6 @@ select,textarea,#edname,#time{width:100%;max-width:100%;min-height:46px;padding:
 #pmsg{grid-column:1/-1;font-size:14px}
 .playing article{padding-bottom:190px}
 @media print{#player,.listen{display:none}}
+.listen details{width:100%;font-size:16px}.listen summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.listen details p{margin-top:8px;overflow-wrap:anywhere}.listen details button{background:var(--bg);color:inherit;border-color:var(--line);font-weight:500;min-height:44px}
+.file{position:relative;cursor:pointer;color:inherit;font-size:16px}.file input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}.file:focus-within{outline:3px solid var(--sun);outline-offset:2px}

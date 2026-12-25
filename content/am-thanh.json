@@ -4,6 +4,19 @@
   "base": "https://archive.org/download/Tung.Kinh/",
   "license": "CC BY-NC-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/deed.vi",
+  "sizes": {
+    "Cong.Phu.Khuya.mp3": 28012259,
+    "Kinh.A.Di.Da.Cau.Sieu.mp3": 27048160,
+    "Kinh.Bao.Hieu.1-2.mp3": 28286200,
+    "Kinh.Bao.Hieu.2-2.mp3": 28383987,
+    "Kinh.Dia.Tang.1-6.mp3": 27755402,
+    "Kinh.Dia.Tang.2-6.mp3": 28351334,
+    "Kinh.Dia.Tang.3-6.mp3": 27980134,
+    "Kinh.Dia.Tang.4-6.mp3": 28343497,
+    "Kinh.Dia.Tang.5-6.mp3": 27975954,
+    "Kinh.Dia.Tang.6-6.mp3": 28286028,
+    "Thoi.Kinh.Sam.Hoi.mp3": 40634893
+  },
   "texts": {
     "a-di-da": { "note": "Bản này tụng theo nghĩa tiếng Việt, lời khác bản trên trang.", "parts": [["Kinh.A.Di.Da.Cau.Sieu.mp3", 1360, 2342]] },
     "dai-bi": { "parts": [["Kinh.A.Di.Da.Cau.Sieu.mp3", 634, 848]] },
