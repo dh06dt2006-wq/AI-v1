@@ -55,10 +55,11 @@ Ngày âm lịch được ưu tiên hơn ngày trong tuần. Người dùng đ�
 - Đọc tiếp chỗ dang dở, lưu bài, tìm không dấu tới đúng đoạn
 - Chuông, mõ, đếm niệm Phật, tự cuộn, cỡ chữ, ẩn hiện nghĩa
 - Soạn nghi thức riêng, đổi lịch tuần, nhắc giờ bằng lịch điện thoại, sao lưu và khôi phục
-- Nghe tụng mẫu 12 bài, trong đó Kinh Địa Tạng đủ 13 phẩm (tải về máy để nghe khi mất mạng), gắn tệp tụng của mình vào bất kỳ bài nào
+- Máy đọc mọi bài bằng giọng tiếng Việt có trên thiết bị
+- Nghe tụng mẫu 20 bài, trong đó Kinh Địa Tạng đủ 13 phẩm (tải về máy để nghe khi mất mạng), gắn tệp tụng của mình vào bất kỳ bài nào
 - Đọc khi mất mạng (bản đặt trên web riêng)
 
 ## Các bước tiếp theo
 
 1. **Thẩm định** phần dịch nghĩa, nhất là Pháp Hoa, Kim Cang và Dược Sư mới dịch. Đây là việc cần người làm, và nên làm trước khi phổ biến rộng.
-2. **Tiếng tụng cho các bài còn thiếu** (Pháp Hoa, Phổ Môn, Kim Cang, Dược Sư, Pháp Cú và một số bài ngắn), khi có bản ghi được phép dùng.
+2. **Tiếng người tụng cho 10 bài còn lại** (Pháp Hoa, Phổ Môn trọn phẩm và phần kệ, Kim Cang, Dược Sư, Pháp Cú, Từ Bi, Phước Đức, Lời sám hối và phát nguyện, Diệt định nghiệp chân ngôn), khi có bản ghi được phép dùng. Hiện các bài này nghe bằng máy đọc.

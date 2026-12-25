@@ -128,13 +128,14 @@ async function fetchAll(id, n, tell) {
 // full: ở trang đọc bài thì có thêm phần tệp trên máy
 const listen = (id, n = 0, full = false) => {
   const ps = track(id, n), own = disk.get(mine1(id, n)), a = audio.texts[id];
-  if (!ps && !own && !(full && db)) return '';
+  if (!ps && !own && !full && !TTS) return '';
   const at = `data-id="${id}" data-n="${n}"`, busy = getting.get(`${id}-${n}`), miss = ps ? lacks(ps) : [];
   return `<div class="listen" ${at}>`
     + (own ? `<button data-play="own" ${at}>Nghe tệp của bạn, ${long(own.dur)}</button>` : '')
     + (ps && (!own || full) ? (ART ? `<a class="btn" href="${audio.page}" target="_blank" rel="noopener">Nghe tụng trên Internet Archive</a>`
       : `<button data-play="mau" ${at}>Nghe tụng${a.title ? ' ' + a.title : ''}, ${long(total(ps))}</button>`)
       + `<p class="src">${a.note ? a.note + ' ' : ''}${esc(audio.by)}. <a href="${audio.page}" target="_blank" rel="noopener">Nguồn</a>, giấy phép <a href="${audio.licenseUrl}" target="_blank" rel="noopener">${audio.license}</a>.</p>` : '')
+    + (TTS && (full || !(ps || own)) ? `<button class="tts" data-play="may" ${at}>Nghe máy đọc</button>` : '')
     + (full && db ? `<details${busy ? ' open' : ''}><summary>Tệp trên máy</summary>`
       + (ps ? miss.length ? `<button data-get${busy ? ' disabled' : ''}>Tải bản tụng về máy, ${mb(miss.reduce((s, f) => s + audio.sizes[f], 0))}</button>` : '<p>Bản tụng đã ở trên máy, nghe được khi mất mạng.</p>' : '')
       + (own ? `<p>Tệp của bạn: ${esc(own.name)}</p>` : '')
@@ -162,6 +163,57 @@ function shelf() { // danh sách tệp trên máy ở trang Thời khóa riêng
   $('files').innerHTML = fs.map(f => `<li><span>${esc(label(f))}, ${mb(f.blob.size)}</span><button data-key="${esc(f.key)}">Xóa</button></li>`).join('') || '<li class="sub">Chưa có tệp nào. Mở một bài rồi chọn mục Tệp trên máy.</li>';
   $('disksum').textContent = fs.length ? `Tổng cộng ${mb(fs.reduce((s, f) => s + f.blob.size, 0))}. Phần sao lưu bên dưới không gồm các tệp này.` : '';
 }
+/* Máy đọc: dùng giọng tiếng Việt có sẵn trên thiết bị, đọc đúng lời trên trang, từng câu một */
+const TTS = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+let rd = null, awake = null; // rd: { list: [{ b, s }], i, on, root, turn }
+const viet = () => { const v = speechSynthesis.getVoices().filter(v => /^vi\b/i.test(v.lang.replace('_', '-'))); return v.find(x => x.localService) || v[0]; };
+const voices = () => new Promise(ok => { if (speechSynthesis.getVoices().length) return ok(); const t = setTimeout(ok, 1500); speechSynthesis.addEventListener('voiceschanged', () => { clearTimeout(t); ok(); }, { once: true }); });
+const speakable = s => s.replace(/\([^)]*(?:lần|lạy|hơi)[^)]*\)|\(o\)/g, '').replace(/^\((\d+)\)/, 'Kệ $1.').replace(/[“”"]/g, '');
+function cut(s) { // câu ngắn, vì nhiều máy ngắt giữa chừng khi câu quá dài
+  const out = [];
+  for (const line of speakable(s).split(/\n|(?<=[.!?:;…])\s+/)) {
+    let w = '';
+    for (const x of line.trim().split(/\s+/)) { if (w && (w + ' ' + x).length > 180 || w.length > 90 && /,$/.test(w)) { out.push(w); w = ''; } w += (w ? ' ' : '') + x; }
+    if (/[\p{L}\d]/u.test(w)) out.push(w);
+  }
+  return out;
+}
+const hush = () => { rd.turn++; rd.on = false; speechSynthesis.cancel(); awake?.release?.().catch(() => {}); awake = null; };
+const mark = b => {
+  const old = $('art').querySelector('.read'); old?.classList.remove('read');
+  const el = b === null || !rd?.root.isConnected ? null : [...rd.root.querySelectorAll('[data-b]')].find(e => e.dataset.b.split('.').pop() === String(b));
+  if (!el || el === old) { el?.classList.add('read'); return; }
+  el.classList.add('read');
+  const r = el.getBoundingClientRect(), seen = !old || (q => q.bottom > 60 && q.top < innerHeight)(old.getBoundingClientRect());
+  if (seen && !raf && (r.top < 70 || r.bottom > innerHeight - 130)) el.scrollIntoView({ block: r.height > innerHeight - 220 ? 'start' : 'center' }); // người đọc đã kéo đi chỗ khác thì thôi
+};
+function show() {
+  if (!rd) return;
+  $('pplay').textContent = rd.on ? 'Dừng' : 'Phát'; $('ptime').textContent = `Câu ${rd.i + 1}/${rd.list.length}`;
+  if (!rd.drag) $('pseek').value = rd.i; $('pseek').setAttribute('aria-valuetext', $('ptime').textContent);
+}
+function utter() {
+  const me = ++rd.turn, x = rd.list[rd.i], u = new SpeechSynthesisUtterance(x.s), v = rd.voice; rd.on = true;
+  u.voice = v; u.lang = v.lang; u.rate = .85;
+  u.onend = () => { if (rd?.turn !== me) return; if (rd.i < rd.list.length - 1) { rd.i++; utter(); } else { hush(); rd.i = 0; mark(null); show(); say('Đã hết bài.'); } };
+  u.onerror = () => { if (rd?.turn !== me) return; hush(); show(); say('Máy ngừng đọc. Bấm Phát để đọc tiếp.'); };
+  rd.u = u; // giữ tham chiếu, nếu không vài trình duyệt không báo khi đọc xong
+  speechSynthesis.speak(u); mark(x.b); show();
+}
+function resume() { say(''); speechSynthesis.cancel(); navigator.wakeLock?.request('screen').then(l => rd?.on ? awake = l : l.release()).catch(() => {}); utter(); }
+async function recite(id, n, root) {
+  if (now || rd) shut();
+  const t = T[id], c = n ? chaps(t)[n - 1] : { blocks: t.blocks, from: 0 };
+  const list = c.blocks.flatMap((b, i) => cut(b.h ? b.h + '.' : b.p || '').map(s => ({ b: c.from + i, s })));
+  const my = rd = { list, i: 0, on: false, root, turn: 0 };
+  $('ptitle').textContent = 'Máy đọc: ' + t.title + (n ? ', ' + c.h : ''); $('pseek').max = list.length - 1; $('player').hidden = false; document.body.classList.add('playing');
+  say(''); show();
+  if (!viet()) await voices();
+  if (rd !== my) return;
+  if (!(rd.voice = viet())) { say('Máy này chưa có giọng đọc tiếng Việt. Xin thêm giọng tiếng Việt trong phần cài đặt đọc văn bản của máy, rồi mở lại trang.'); return; }
+  resume();
+}
+
 let au, now = null; // now: { id, n, ps, k } với k là đoạn đang phát
 const before = () => total(now.ps.slice(0, now.k));
 const say = m => { $('pmsg').textContent = m; $('pmsg').hidden = !m; };
@@ -200,6 +252,7 @@ function next() {
   au.pause(); part(0, now.ps[0][1], false); say('Đã hết bài.');
 }
 function play(id, n, mode) {
+  if (rd) shut();
   if (!au) setup();
   const own = mode === 'own' && disk.get(mine1(id, n));
   now = { id, n, ps: own ? [[own.key, 0, own.dur]] : track(id, n), k: 0 };
@@ -208,7 +261,7 @@ function play(id, n, mode) {
   if ('mediaSession' in navigator && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: name, artist: own ? own.name : audio.by });
   part(0, now.ps[0][1]);
 }
-function shut() { now = null; au.pause(); $('player').hidden = true; document.body.classList.remove('playing'); }
+function shut() { if (rd) { hush(); mark(null); rd = null; } now = null; au?.pause(); say(''); $('player').hidden = true; document.body.classList.remove('playing'); }
 
 function home() {
   const now = new Date(), p = plan(now), log = store.get('log', {}), did = log[key(now)] || [];
@@ -465,10 +518,11 @@ let mo = true;
 const setMo = () => $('mo').setAttribute('aria-pressed', mo);
 const prefs = () => { fs = store.get('fs', 19); $('art').style.setProperty('--fs', fs + 'px'); mo = store.get('mo', true); setMo(); $('speed').value = store.get('speed', 4); mean(store.get('mean', true)); count(); };
 
-$('pplay').onclick = () => { if (!au.paused) au.pause(); else if (au.error) part(now.k, now.want ?? now.ps[now.k][1]); else au.play().catch(() => {}); };
-$('pseek').oninput = e => { now.drag = true; $('ptime').textContent = `${clock(+e.target.value)} / ${clock(total(now.ps))}`; };
-$('pseek').onchange = e => { now.drag = false; seek(+e.target.value, !au.paused); };
+$('pplay').onclick = () => { if (rd) { if (rd.on) { hush(); show(); } else if (rd.voice) resume(); } else if (!au.paused) au.pause(); else if (au.error) part(now.k, now.want ?? now.ps[now.k][1]); else au.play().catch(() => {}); };
+$('pseek').oninput = e => { if (rd) { rd.drag = true; $('ptime').textContent = `Câu ${+e.target.value + 1}/${rd.list.length}`; return; } now.drag = true; $('ptime').textContent = `${clock(+e.target.value)} / ${clock(total(now.ps))}`; };
+$('pseek').onchange = e => { if (rd) { rd.drag = false; const on = rd.on; hush(); rd.i = +e.target.value; if (on) resume(); else { mark(rd.list[rd.i].b); show(); } return; } now.drag = false; seek(+e.target.value, !au.paused); };
 $('pshut').onclick = shut;
+addEventListener('pagehide', () => { if (TTS) speechSynthesis.cancel(); });
 addEventListener('beforeunload', e => { if (getting.size) e.preventDefault(); });
 $('less').onclick = () => size(-2); $('more').onclick = () => size(2);
 $('mean').onclick = () => mean($('mean').getAttribute('aria-pressed') !== 'true');
@@ -481,7 +535,8 @@ $('mo').onclick = () => { mo = !mo; store.set('mo', mo); setMo(); };
 $('q').oninput = list;
 $('art').addEventListener('click', e => {
   if (e.target.closest('.bell')) bell();
-  const p = e.target.closest('[data-play]'); if (p) return play(p.dataset.id, +p.dataset.n, p.dataset.play);
+  const p = e.target.closest('[data-play]'); if (p?.dataset.play === 'may') return void recite(p.dataset.id, +p.dataset.n, p.closest('section') || $('art'));
+  if (p) return play(p.dataset.id, +p.dataset.n, p.dataset.play);
   const l = e.target.closest('.listen'), id = l?.dataset.id, n = +l?.dataset.n;
   if (e.target.closest('[data-get]')) get(id, n);
   if (e.target.closest('[data-drop]')) drop(mine1(id, n)).then(() => redraw(id, n, 'Đã bỏ tệp.'), () => redraw(id, n, 'Chưa bỏ được tệp. Xin thử lại.'));

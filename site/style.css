@@ -136,3 +136,5 @@ select,textarea,#edname,#time{width:100%;max-width:100%;min-height:46px;padding:
 .listen details{width:100%;font-size:16px}.listen summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:500;text-decoration:underline;text-underline-offset:3px}
 .listen details p{margin-top:8px;overflow-wrap:anywhere}.listen details button{background:var(--bg);color:inherit;border-color:var(--line);font-weight:500;min-height:44px}
 .file{position:relative;cursor:pointer;color:inherit;font-size:16px}.file input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}.file:focus-within{outline:3px solid var(--sun);outline-offset:2px}
+.listen .tts{background:var(--bg);color:inherit;border-color:currentColor;font-weight:500}
+.read{background:light-dark(#fff3c9,#3a3416);box-shadow:0 0 0 10px light-dark(#fff3c9,#3a3416);border-radius:4px}
