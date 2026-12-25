@@ -123,3 +123,13 @@ select,textarea,#edname,#time{width:100%;max-width:100%;min-height:46px;padding:
 #myweek label{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:10px;margin-top:8px;color:inherit}
 #edmsg,#bakmsg{min-height:1.6em;margin-top:10px;font-weight:500}
 @media print{#home,#mine,.turn{display:none}}
+
+.listen{display:grid;gap:8px;justify-items:start;margin:14px 0}.listen button{background:var(--pond);color:#fff;border-color:transparent;font-weight:600;font-size:16px;min-height:48px;text-align:left}
+#player{position:fixed;inset:auto 0 0;z-index:3;background:var(--pond);color:#fff;border-top:3px solid var(--sun);padding-bottom:env(safe-area-inset-bottom);font-size:15px}
+#player .in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;max-width:860px;padding-block:8px}
+#player button{background:transparent;border-color:#ffffff55;min-width:76px}#pplay{background:var(--sun)!important;color:#13251f;font-weight:600}
+#ptitle{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pseek{grid-column:1/3;width:100%;height:32px;accent-color:var(--sun)}#ptime{font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+#pmsg{grid-column:1/-1;font-size:14px}
+.playing article{padding-bottom:190px}
+@media print{#player,.listen{display:none}}

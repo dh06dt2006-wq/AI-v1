@@ -85,5 +85,10 @@
     <label id="spwrap" for="speed" hidden>Tốc độ <input id="speed" type="range" min="1" max="10" value="4"></label></div></nav>
   <article id="art"></article>
 </main>
+<aside id="player" aria-label="Tiếng tụng" hidden><div class="in">
+  <button id="pplay">Phát</button><b id="ptitle"></b><button id="pshut">Đóng</button>
+  <input id="pseek" type="range" min="0" value="0" step="1" aria-label="Vị trí trong bài"><small id="ptime"></small>
+  <p id="pmsg" role="status" hidden></p>
+</div></aside>
 <script src="lunar.js"></script><script src="app.js"></script>
 </body></html>

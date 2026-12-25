@@ -1,0 +1,35 @@
+{
+  "by": "Thầy Thích Thông Lai tụng, chùa Tầm Nguyên (Renton, Hoa Kỳ)",
+  "page": "https://archive.org/details/Tung.Kinh",
+  "base": "https://archive.org/download/Tung.Kinh/",
+  "license": "CC BY-NC-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/deed.vi",
+  "texts": {
+    "a-di-da": { "note": "Bản này tụng theo nghĩa tiếng Việt, lời khác bản trên trang.", "parts": [["Kinh.A.Di.Da.Cau.Sieu.mp3", 1360, 2342]] },
+    "dai-bi": { "parts": [["Kinh.A.Di.Da.Cau.Sieu.mp3", 634, 848]] },
+    "bat-nha": { "note": "Bản này tụng âm Hán Việt.", "parts": [["Cong.Phu.Khuya.mp3", 1641, 1811]] },
+    "that-phat": { "note": "Tụng nhanh, một biến, trích từ thời công phu khuya.", "parts": [["Cong.Phu.Khuya.mp3", 1572, 1585]] },
+    "vang-sanh": { "note": "Tụng nhanh, một biến, trích từ thời công phu khuya.", "parts": [["Cong.Phu.Khuya.mp3", 1585, 1603]] },
+    "khai-kinh": { "note": "Bản này tụng bài kệ bằng tiếng Việt.", "parts": [["Thoi.Kinh.Sam.Hoi.mp3", 721, 762]] },
+    "hong-danh": { "note": "Lời tụng có chỗ khác bản trên trang.", "parts": [["Thoi.Kinh.Sam.Hoi.mp3", 763, 2904]] },
+    "tam-quy": { "parts": [["Kinh.A.Di.Da.Cau.Sieu.mp3", 2589, 2670]] },
+    "hoi-huong": { "note": "Bản này chỉ tụng bài kệ cuối, bằng tiếng Việt.", "parts": [["Kinh.A.Di.Da.Cau.Sieu.mp3", 2670, 2703]] },
+    "vu-lan": { "note": "Bản này là thể thơ tiếng Việt, lời khác bản trên trang.", "parts": [["Kinh.Bao.Hieu.2-2.mp3", 495, 1717]] },
+    "bao-an-cha-me": { "title": "Kinh Báo Ân Phụ Mẫu", "note": "Đây là trọn Kinh Báo Ân Phụ Mẫu bằng thơ, dài hơn bài trên trang.", "parts": [["Kinh.Bao.Hieu.1-2.mp3", 52, 2828], ["Kinh.Bao.Hieu.2-2.mp3", 0, 445]] },
+    "dia-tang": { "note": "Bản này tụng theo bản dịch khác, lời không giống từng chữ với bản trên trang.", "chapters": [
+      [["Kinh.Dia.Tang.1-6.mp3", 639, 2458]],
+      [["Kinh.Dia.Tang.1-6.mp3", 2458, 2775], ["Kinh.Dia.Tang.2-6.mp3", 0, 240]],
+      [["Kinh.Dia.Tang.2-6.mp3", 240, 1048]],
+      [["Kinh.Dia.Tang.2-6.mp3", 1048, 2835]],
+      [["Kinh.Dia.Tang.3-6.mp3", 0, 696]],
+      [["Kinh.Dia.Tang.3-6.mp3", 696, 2414]],
+      [["Kinh.Dia.Tang.3-6.mp3", 2414, 2798], ["Kinh.Dia.Tang.4-6.mp3", 0, 583]],
+      [["Kinh.Dia.Tang.4-6.mp3", 583, 2105]],
+      [["Kinh.Dia.Tang.4-6.mp3", 2105, 2834]],
+      [["Kinh.Dia.Tang.5-6.mp3", 0, 989]],
+      [["Kinh.Dia.Tang.5-6.mp3", 989, 1488]],
+      [["Kinh.Dia.Tang.5-6.mp3", 1488, 2797], ["Kinh.Dia.Tang.6-6.mp3", 0, 639]],
+      [["Kinh.Dia.Tang.6-6.mp3", 639, 1514]]
+    ] }
+  }
+}

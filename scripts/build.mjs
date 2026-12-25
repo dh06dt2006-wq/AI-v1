@@ -44,5 +44,13 @@ for (const t of texts) ids.has(t.id) ? fail(`trùng id ${t.id}`) : ids.add(t.id)
 const rites = JSON.parse(readFileSync(join(root, 'content/nghi-thuc.json'), 'utf8'));
 for (const r of rites) for (const i of r.items) ids.has(i) || fail(`nghi thức ${r.id}: không có bài ${i}`);
 
-writeFileSync(join(root, 'site/data.json'), JSON.stringify({ texts, rites }));
-console.log(`${texts.length} bài, ${rites.length} nghi thức → site/data.json`);
+// Tiếng tụng: mỗi phần là [tệp, giây bắt đầu, giây kết thúc]
+const audio = JSON.parse(readFileSync(join(root, 'content/am-thanh.json'), 'utf8'));
+for (const [id, a] of Object.entries(audio.texts)) {
+  const t = texts.find(t => t.id === id) || fail(`âm thanh: không có bài ${id}`);
+  if (t.chapters !== !!a.chapters || (a.chapters && a.chapters.length !== t.blocks.filter(b => b.h).length)) fail(`âm thanh ${id}: số phẩm không khớp`);
+  for (const [f, from, to] of a.chapters ? a.chapters.flat() : a.parts) if (!f.endsWith('.mp3') || !(from >= 0 && to > from)) fail(`âm thanh ${id}: mốc thời gian sai`);
+}
+
+writeFileSync(join(root, 'site/data.json'), JSON.stringify({ texts, rites, audio }));
+console.log(`${texts.length} bài, ${rites.length} nghi thức, ${Object.keys(audio.texts).length} bài có tiếng tụng → site/data.json`);

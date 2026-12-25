@@ -13,7 +13,7 @@ const WEEK = ['vu-lan', 'toi', 'cau-an', 'sam-hoi', 'phap-cu', 'toi', 'dia-tang'
 const GROUPS = ['Kinh tụng', 'Kinh lớn', 'Kinh ngắn', 'Thần chú', 'Sám hối', 'Niệm Phật', 'Mở đầu', 'Kết thúc'];
 const KIND = { hanviet: 'Phiên âm Hán Việt kèm nghĩa', chu: 'Thần chú, âm Hán Việt', dich: 'Bản dịch nghĩa', tomluoc: 'Bản tóm lược, không phải toàn văn', soanmoi: 'Văn soạn mới' };
 const ART = /claude/.test(location.hostname); // khung artifact: không tải tệp, không service worker
-let texts, rites, T, R;
+let texts, rites, audio, T, R;
 
 // Ngày vía theo âm lịch. Ngày 30 của tháng thiếu tính vào ngày cuối tháng.
 const FEAST = {
@@ -70,6 +70,63 @@ function tone(parts, dur) {
 }
 const bell = () => tone([[196, .3, 1], [392.6, .16, .8], [587, .1, .55], [823, .06, .35], [1180, .03, .2]], 7);
 const wood = () => tone([[330, .5, 1], [520, .2, .6], [890, .08, .3]], .14);
+
+/* Tiếng tụng: phát thẳng từ Internet Archive, mỗi bài là một hoặc vài đoạn [tệp, từ giây, đến giây] */
+const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const track = (id, n) => { const a = audio.texts[id]; return a ? (a.chapters ? a.chapters[n - 1] : a.parts) || null : null; };
+const total = ps => ps.reduce((s, p) => s + p[2] - p[1], 0);
+const listen = (id, n = 0) => {
+  const ps = track(id, n); if (!ps) return '';
+  const a = audio.texts[id], t = total(ps), long = t < 60 ? `${t} giây` : `${Math.round(t / 60)} phút`;
+  return `<div class="listen">${ART ? `<a class="btn" href="${audio.page}" target="_blank" rel="noopener">Nghe tụng trên Internet Archive</a>`
+    : `<button data-play="${id}" data-n="${n}">Nghe tụng${a.title ? ' ' + a.title : ''}, ${long}</button>`}<p class="src">${a.note ? a.note + ' ' : ''}${esc(audio.by)}. <a href="${audio.page}" target="_blank" rel="noopener">Nguồn</a>, giấy phép <a href="${audio.licenseUrl}" target="_blank" rel="noopener">${audio.license}</a>.</p></div>`;
+};
+let au, now = null; // now: { id, n, ps, k } với k là đoạn đang phát
+const before = () => total(now.ps.slice(0, now.k));
+const say = m => { $('pmsg').textContent = m; $('pmsg').hidden = !m; };
+function paint() {
+  if (!now) return;
+  const on = !au.paused, at = before() + Math.max(0, (now.want ?? au.currentTime) - now.ps[now.k][1]);
+  $('pplay').textContent = on ? 'Dừng' : 'Phát';
+  if (now.want == null) now.pos = au.currentTime;
+  if (now.drag) return;
+  $('pseek').value = at; $('ptime').textContent = `${clock(at)} / ${clock(total(now.ps))}`;
+  $('pseek').setAttribute('aria-valuetext', $('ptime').textContent);
+}
+function part(k, sec, go = true) {
+  const p = now.ps[k], url = audio.base + p[0]; now.k = k; now.want = sec; say('');
+  if (au.dataset.url !== url || au.error) { au.dataset.url = url; au.src = `${url}#t=${sec}`; }
+  else if (au.readyState) { au.currentTime = sec; now.want = null; }
+  if (go) au.play().catch(e => { if (e.name === 'NotAllowedError') say('Bấm Phát để nghe.'); });
+  paint();
+}
+function seek(s, go) {
+  let k = 0; while (k < now.ps.length - 1 && s >= now.ps[k][2] - now.ps[k][1]) { s -= now.ps[k][2] - now.ps[k][1]; k++; }
+  part(k, now.ps[k][1] + s, go);
+}
+function setup() {
+  au = new Audio(); au.preload = 'metadata';
+  au.onloadedmetadata = () => { if (now?.want != null) { if (Math.abs(au.currentTime - now.want) > 1) au.currentTime = now.want; now.want = null; } };
+  au.onplay = au.onpause = paint;
+  au.onwaiting = () => say('Đang tải tiếng tụng…'); au.onplaying = () => { say(''); paint(); };
+  au.onerror = () => { if (now) { now.want ??= Math.max(now.ps[now.k][1], now.pos ?? 0); say('Không tải được tiếng tụng. Xin kiểm tra mạng rồi bấm Phát lại.'); au.pause(); paint(); } };
+  au.onended = () => { if (au.ended && now?.want == null) next(); };
+  au.ontimeupdate = () => { if (!now || now.want != null || au.seeking) return; if (au.currentTime >= now.ps[now.k][2]) next(); else paint(); };
+}
+function next() {
+  if (!now) return;
+  if (now.k < now.ps.length - 1) return part(now.k + 1, now.ps[now.k + 1][1]);
+  au.pause(); part(0, now.ps[0][1], false); say('Đã hết bài.');
+}
+function play(id, n) {
+  if (!au) setup();
+  now = { id, n, ps: track(id, n), k: 0 };
+  const name = audio.texts[id].title || T[id].title + (n ? ', ' + chaps(T[id])[n - 1].h : '');
+  $('ptitle').textContent = name; $('pseek').max = total(now.ps); $('player').hidden = false; document.body.classList.add('playing');
+  if ('mediaSession' in navigator && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: name, artist: audio.by });
+  part(0, now.ps[0][1]);
+}
+function shut() { now = null; au.pause(); $('player').hidden = true; document.body.classList.remove('playing'); }
 
 function home() {
   const now = new Date(), p = plan(now), log = store.get('log', {}), did = log[key(now)] || [];
@@ -167,13 +224,13 @@ function item(id, k) { // một bài trong nghi thức; kinh chia phẩm thì l�
   const t = T[id], cs = chaps(t);
   if (!cs) return body(t.blocks, 0, k + '.');
   const n = turn(id), c = cs[n - 1];
-  return `<label for="t${k}">Hôm nay tụng</label><select id="t${k}" data-turn="${id}">${cs.map((x, i) => `<option value="${i + 1}"${i + 1 === n ? ' selected' : ''}>${esc(x.h)}, khoảng ${mins(x.blocks)} phút</option>`).join('')}</select>` + body(c.blocks, c.from, k + '.');
+  return `<label for="t${k}">Hôm nay tụng</label><select id="t${k}" data-turn="${id}">${cs.map((x, i) => `<option value="${i + 1}"${i + 1 === n ? ' selected' : ''}>${esc(x.h)}, khoảng ${mins(x.blocks)} phút</option>`).join('')}</select>` + listen(id, n) + body(c.blocks, c.from, k + '.');
 }
 
 function read({ kind, id, o, n }) {
   if (kind === 'nghi') {
     $('art').innerHTML = `<header><h1>${esc(o.title)}</h1><p>${esc(o.about)} Khoảng ${o.minutes} phút.</p><ul class="toc">${o.items.map((i, k) => `<li><a href="#" data-to="s${k}">${esc(T[i].title)}</a></li>`).join('')}</ul></header>`
-      + o.items.map((i, k) => `<section style="padding:0"><h2 id="s${k}">${esc(T[i].title)}</h2>${src(T[i])}${item(i, k)}</section>`).join('')
+      + o.items.map((i, k) => `<section style="padding:0"><h2 id="s${k}">${esc(T[i].title)}</h2>${src(T[i])}${T[i].chapters ? '' : listen(i)}${item(i, k)}</section>`).join('')
       + `<div class="end"><button id="done">Hoàn mãn</button><p id="donetext">Ghi thời khóa này vào hôm nay.</p></div>`;
     $('done').onclick = () => {
       const log = store.get('log', {}), k = key(new Date());
@@ -186,12 +243,12 @@ function read({ kind, id, o, n }) {
   const cs = chaps(o), base = `#kinh-${id}`;
   if (n) {
     const c = cs[n - 1];
-    $('art').innerHTML = `<header><p><a href="${base}">${esc(o.title)}, mục lục</a></p><h1>${esc(c.h)}</h1>${src(o)}</header>${body(c.blocks.slice(1), c.from + 1)}
+    $('art').innerHTML = `<header><p><a href="${base}">${esc(o.title)}, mục lục</a></p><h1>${esc(c.h)}</h1>${src(o)}${listen(id, n)}</header>${body(c.blocks.slice(1), c.from + 1)}
       <div class="turn">${n > 1 ? `<a class="btn" href="${base}-${n - 1}">Phẩm trước</a>` : ''}${n < cs.length ? `<a class="btn main" href="${base}-${n + 1}">Sang ${esc(cs[n].h)}</a>` : `<a class="btn" href="${base}">Về mục lục</a>`}</div>`;
     return;
   }
   const fav = store.get('fav', []).includes(id);
-  $('art').innerHTML = `<header><h1>${esc(o.title)}</h1>${o.about ? `<p>${esc(o.about)}</p>` : ''}${src(o)}<div class="row l"><button id="fav" aria-pressed="${fav}">${fav ? 'Đã lưu' : 'Lưu bài này'}</button>${cs && n === null ? `<a class="btn" href="${base}-0">Đọc liền trọn bộ, khoảng ${mins(o.blocks)} phút</a>` : ''}</div>${!cs && o.blocks.filter(b => b.h).length > 2 ? `<ul class="toc">${minis(o.blocks, 0)}</ul>` : ''}</header>`
+  $('art').innerHTML = `<header><h1>${esc(o.title)}</h1>${o.about ? `<p>${esc(o.about)}</p>` : ''}${src(o)}<div class="row l"><button id="fav" aria-pressed="${fav}">${fav ? 'Đã lưu' : 'Lưu bài này'}</button>${cs && n === null ? `<a class="btn" href="${base}-0">Đọc liền trọn bộ, khoảng ${mins(o.blocks)} phút</a>` : ''}</div>${cs ? '' : listen(id)}${!cs && o.blocks.filter(b => b.h).length > 2 ? `<ul class="toc">${minis(o.blocks, 0)}</ul>` : ''}</header>`
     + (cs && n === null ? `<ol class="chaps">${cs.map((c, i) => `<li><a href="${base}-${i + 1}"><b>${esc(c.h)}</b>${c.sum ? `<span>${esc(c.sum)}</span>` : ''}<small>khoảng ${mins(c.blocks)} phút</small></a></li>`).join('')}</ol>` : body(o.blocks));
   $('fav').onclick = () => {
     const f = store.get('fav', []), on = !f.includes(id);
@@ -326,6 +383,10 @@ let mo = true;
 const setMo = () => $('mo').setAttribute('aria-pressed', mo);
 const prefs = () => { fs = store.get('fs', 19); $('art').style.setProperty('--fs', fs + 'px'); mo = store.get('mo', true); setMo(); $('speed').value = store.get('speed', 4); mean(store.get('mean', true)); count(); };
 
+$('pplay').onclick = () => { if (!au.paused) au.pause(); else if (au.error) part(now.k, now.want ?? now.ps[now.k][1]); else au.play().catch(() => {}); };
+$('pseek').oninput = e => { now.drag = true; $('ptime').textContent = `${clock(+e.target.value)} / ${clock(total(now.ps))}`; };
+$('pseek').onchange = e => { now.drag = false; seek(+e.target.value, !au.paused); };
+$('pshut').onclick = shut;
 $('less').onclick = () => size(-2); $('more').onclick = () => size(2);
 $('mean').onclick = () => mean($('mean').getAttribute('aria-pressed') !== 'true');
 $('auto').onclick = () => raf ? stop() : start();
@@ -337,6 +398,7 @@ $('mo').onclick = () => { mo = !mo; store.set('mo', mo); setMo(); };
 $('q').oninput = list;
 $('art').addEventListener('click', e => {
   if (e.target.closest('.bell')) bell();
+  const p = e.target.closest('[data-play]'); if (p) play(p.dataset.play, +p.dataset.n);
   const to = e.target.closest('[data-to]');
   if (to) { e.preventDefault(); ($(to.dataset.to) || at(to.dataset.to)).scrollIntoView(); }
 });
@@ -389,7 +451,7 @@ $('bakcopy').onclick = async () => {
 $('bakload').onclick = () => { $('bakmsg').textContent = restore($('bak').value); };
 
 fetch('data.json').then(r => r.json()).then(d => {
-  ({ texts, rites } = d);
+  ({ texts, rites, audio } = d);
   T = Object.fromEntries(texts.map(t => [t.id, t])); index();
   prefs(); list(); route();
   addEventListener('hashchange', route);
