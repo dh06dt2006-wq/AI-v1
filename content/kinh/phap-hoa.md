@@ -332,65 +332,12 @@ Nam mô Đại Từ Đại Bi Quán Thế Âm Bồ-tát. (3 lần) (o)
 ===
 ---
 id: phap-hoa
-checked: Đã đối chiếu tên và thứ tự 28 phẩm với CBETA T262; lời tóm lược chưa có người thẩm định
-title: Kinh Pháp Hoa: 28 phẩm
+title: Kinh Pháp Hoa
 group: Kinh lớn
-source: Diệu Pháp Liên Hoa Kinh, 7 quyển 28 phẩm, Cưu Ma La Thập dịch (năm 406), Đại Chánh tạng T262; tóm lược mới từng phẩm
-kind: tomluoc
-about: Tóm lược từng phẩm để nắm mạch kinh trước khi tụng. Đây không phải toàn văn. Phần kệ phẩm 25 có trọn trong mục Kệ Phổ Môn.
+source: Diệu Pháp Liên Hoa Kinh, 7 quyển 28 phẩm, Cưu Ma La Thập dịch (năm 406), Đại Chánh tạng T262; bản dịch nghĩa mới
+checked: Dịch từ bản chữ Hán CBETA T262; chưa có người thẩm định
+kind: dich
+chapters: true
+about: Phật dạy mọi chúng sinh đều có thể thành Phật. Mỗi phẩm có lời tóm lược đứng trước. Có thể tụng mỗi lần một phẩm.
+full: true
 ---
-Phẩm 1. Tựa. Phật nhập định trên núi Linh Thứu, phóng ánh sáng giữa chặng mày. Văn Thù đoán Phật sắp nói kinh Pháp Hoa.
-
-Phẩm 2. Phương Tiện. Ba thừa chỉ là phương tiện. Phật ra đời vì một việc lớn: khai, thị, ngộ, nhập tri kiến Phật cho chúng sinh.
-
-Phẩm 3. Thí Dụ. Ngôi nhà cháy: người cha hứa ba xe để dụ các con ra, rồi cho tất cả xe trâu trắng lớn.
-
-Phẩm 4. Tín Giải. Chàng cùng tử bỏ cha đi hoang, trở về làm thuê ngay trong nhà mình, cuối cùng nhận gia tài.
-
-Phẩm 5. Dược Thảo Dụ. Một trận mưa thấm khắp, cây cỏ lớn nhỏ hấp thụ tùy sức.
-
-Phẩm 6. Thọ Ký. Phật thọ ký cho Ma Ha Ca Diếp, Tu Bồ Đề, Ca Chiên Diên, Mục Kiền Liên.
-
-Phẩm 7. Hóa Thành Dụ. Người dẫn đường hóa ra thành tạm cho đoàn người nghỉ, rồi khuyên đi tiếp đến kho báu thật.
-
-Phẩm 8. Ngũ Bách Đệ Tử Thọ Ký. Phú Lâu Na và năm trăm vị A-la-hán được thọ ký; ví dụ viên ngọc trong chéo áo.
-
-Phẩm 9. Thọ Học Vô Học Nhân Ký. A Nan, La Hầu La cùng hai nghìn vị được thọ ký.
-
-Phẩm 10. Pháp Sư. Công đức của người thọ trì, đọc, tụng, giải nói, biên chép kinh; vào nhà, mặc áo, ngồi tòa Như Lai.
-
-Phẩm 11. Hiện Bảo Tháp. Tháp báu của Phật Đa Bảo từ đất vọt lên, làm chứng cho kinh.
-
-Phẩm 12. Đề Bà Đạt Đa. Đề Bà Đạt Đa được thọ ký; Long nữ tám tuổi thành Phật.
-
-Phẩm 13. Trì. Các Bồ-tát phát nguyện giữ và truyền kinh trong đời ác, nhẫn chịu khó khăn.
-
-Phẩm 14. An Lạc Hạnh. Bốn hạnh an lạc nơi thân, miệng, ý và thệ nguyện; ví dụ viên ngọc trong búi tóc vua.
-
-Phẩm 15. Tùng Địa Dũng Xuất. Vô số Bồ-tát từ lòng đất hiện lên, là những người Phật đã giáo hóa từ lâu.
-
-Phẩm 16. Như Lai Thọ Lượng. Phật đã thành đạo từ vô lượng kiếp; ví dụ vị lương y dùng phương tiện để con chịu uống thuốc.
-
-Phẩm 17. Phân Biệt Công Đức. Công đức của người nghe thọ mạng Như Lai dài lâu mà tin hiểu.
-
-Phẩm 18. Tùy Hỷ Công Đức. Công đức của người nghe kinh, vui theo rồi kể lại, truyền đến người thứ năm mươi.
-
-Phẩm 19. Pháp Sư Công Đức. Sáu căn thanh tịnh của người thọ trì kinh.
-
-Phẩm 20. Thường Bất Khinh Bồ-tát. Vị Bồ-tát gặp ai cũng lạy và nói: tôi không dám khinh các ngài, các ngài đều sẽ thành Phật.
-
-Phẩm 21. Như Lai Thần Lực. Phật hiện thần lực, phó chúc kinh cho các Bồ-tát từ đất vọt lên.
-
-Phẩm 22. Chúc Lụy. Phật xoa đầu các Bồ-tát, giao phó truyền bá kinh.
-
-Phẩm 23. Dược Vương Bồ-tát Bổn Sự. Tiền thân Bồ-tát Dược Vương và hạnh cúng dường. Chuyện đốt thân, đốt tay là hình ảnh trong kinh về lòng xả bỏ, không phải việc để làm theo.
-
-Phẩm 24. Diệu Âm Bồ-tát. Bồ-tát Diệu Âm từ phương Đông đến, hiện nhiều thân để độ chúng sinh.
-
-Phẩm 25. Quán Thế Âm Bồ-tát Phổ Môn. Hạnh lắng nghe tiếng kêu khổ, ba mươi ba thân ứng hiện.
-
-Phẩm 26. Đà-la-ni. Các Bồ-tát và thiện thần nói chú hộ trì người giữ kinh.
-
-Phẩm 27. Diệu Trang Nghiêm Vương Bổn Sự. Hai người con hóa độ vua cha về với chánh pháp.
-
-Phẩm 28. Phổ Hiền Bồ-tát Khuyến Phát. Bồ-tát Phổ Hiền nguyện hộ trì người tụng kinh.

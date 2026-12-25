@@ -20,7 +20,7 @@ Nam mô Hương Vân Cái Bồ-tát Ma-ha-tát. (3 lần) (o)
 ===
 ---
 id: tan-phat
-checked: Chưa đối chiếu trọn bài với nguyên bản
+checked: Đã tra thấy trong CBETA X1115; bản ấy ghi câu năm là “Ngã kim tạm quy y”
 title: Tán Phật
 group: Mở đầu
 source: Cổ văn Hán Việt trong khoa nghi thiền môn
@@ -129,7 +129,7 @@ Xin Tam Bảo chứng minh và gia hộ cho con. (o) (3 lạy)
 ===
 ---
 id: that-phat
-checked: CBETA T2122 có bản ngắn hơn; bản này là âm phổ thông trong nghi thức tụng, chưa đối chiếu trọn bài
+checked: Đã đối chiếu từng chữ với CBETA J.B044, khớp 33 chữ
 title: Thất Phật diệt tội chân ngôn
 group: Thần chú
 source: Âm Hán Việt lưu truyền trong khoa nghi, nguồn từ kinh Đại Phương Đẳng Đà-la-ni
@@ -245,7 +245,7 @@ dà di nị, dà dà na, chỉ đa ca lệ, ta bà ha. (3 lần) (o)
 ===
 ---
 id: diet-dinh-nghiep
-checked: Chưa tìm thấy nguyên bản để đối chiếu
+checked: Đã tra thấy trong CBETA J.B044, ở đó gọi là Địa Tạng Bồ-tát diệt tội chân ngôn
 title: Diệt định nghiệp chân ngôn
 group: Thần chú
 source: Chân ngôn của Bồ-tát Địa Tạng trong khoa nghi; âm Hán Việt phổ thông
@@ -294,7 +294,7 @@ Nam mô Thanh Tịnh Đại Hải Chúng Bồ-tát. (3 lần) (o)
 ===
 ---
 id: tu-hoang
-checked: Chưa đối chiếu trọn bài với nguyên bản
+checked: Đã đối chiếu với CBETA J.B044
 title: Tứ hoằng thệ nguyện
 group: Kết thúc
 source: Cổ văn Hán Việt trong khoa nghi thiền môn

@@ -1,5 +1,5 @@
 // Gom content/ thành site/data.json và kiểm tra lỗi dữ liệu. Chạy: node scripts/build.mjs
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -8,7 +8,7 @@ const KINDS = ['hanviet', 'chu', 'dich', 'tomluoc', 'soanmoi'];
 const fail = m => { throw new Error(m); };
 
 function parse(raw, file) {
-  const m = raw.trim().match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/) || fail(`${file}: thiếu phần đầu ---`);
+  const m = raw.trim().match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/) || fail(`${file}: thiếu phần đầu ---`);
   const t = {};
   for (const line of m[1].split('\n')) {
     const i = line.indexOf(':');
@@ -31,8 +31,13 @@ function parse(raw, file) {
 const texts = [];
 for (const dir of ['kinh', 'nghi-thuc'])
   for (const f of readdirSync(join(root, 'content', dir)).filter(f => f.endsWith('.md')).sort())
-    for (const part of readFileSync(join(root, 'content', dir, f), 'utf8').normalize('NFC').split(/\n===\n/))
+    for (let part of readFileSync(join(root, 'content', dir, f), 'utf8').normalize('NFC').split(/\n===\n/)) {
+      // Kinh rất dài: thư mục content/kinh/<id>/ chứa mỗi phẩm một tệp, nối vào theo thứ tự tên
+      const more = join(root, 'content', dir, part.match(/^id: (.+)$/m)?.[1].trim() ?? '');
+      if (part.includes('chapters: true') && existsSync(more))
+        part = [part, ...readdirSync(more).sort().map(x => readFileSync(join(more, x), 'utf8').normalize('NFC'))].join('\n\n');
       texts.push(parse(part, f));
+    }
 
 const ids = new Set();
 for (const t of texts) ids.has(t.id) ? fail(`trùng id ${t.id}`) : ids.add(t.id);

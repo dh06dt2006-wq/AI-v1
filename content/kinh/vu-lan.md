@@ -48,7 +48,7 @@ Nam mô Đại Hiếu Mục Kiền Liên Bồ-tát. (3 lần) (o)
 ===
 ---
 id: bao-an-cha-me
-checked: Chưa đối chiếu với nguyên bản
+checked: Tên các ân đã so với bài tụng khắc đá Đại Túc đời Tống (CBETA ZW0036): tám ân trùng, ân thứ tám và thứ chín xếp khác
 title: Mười ân cha mẹ
 group: Kinh tụng
 source: Theo Phụ Mẫu Ân Trọng Kinh (bản lưu hành ở Đông Á; giới nghiên cứu xem là trước tác tại Trung Hoa); diễn ý mới

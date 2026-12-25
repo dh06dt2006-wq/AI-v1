@@ -21,7 +21,7 @@ const FEAST = {
   '19/2': ['Vía Bồ-tát Quán Thế Âm đản sinh', 'pho-mon'], '21/2': ['Vía Bồ-tát Phổ Hiền'], '4/4': ['Vía Bồ-tát Văn Thù'],
   '15/4': ['Lễ Phật Đản'], '19/6': ['Vía Bồ-tát Quán Thế Âm thành đạo', 'pho-mon'], '13/7': ['Vía Bồ-tát Đại Thế Chí'],
   '15/7': ['Rằm tháng Bảy, ngày Vu Lan báo hiếu', 'vu-lan'], '30/7': ['Vía Bồ-tát Địa Tạng', 'dia-tang'],
-  '19/9': ['Vía Bồ-tát Quán Thế Âm xuất gia', 'pho-mon'], '30/9': ['Vía Phật Dược Sư'],
+  '19/9': ['Vía Bồ-tát Quán Thế Âm xuất gia', 'pho-mon'], '30/9': ['Vía Phật Dược Sư', 'duoc-su'],
   '17/11': ['Vía Phật A Di Đà', 'toi'], '8/12': ['Phật Thích Ca thành đạo']
 };
 const TRAI = [1, 8, 14, 15, 18, 23, 24, 28, 29, 30];
