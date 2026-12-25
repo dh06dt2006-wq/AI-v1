@@ -62,4 +62,4 @@ Ngày âm lịch được ưu tiên hơn ngày trong tuần. Người dùng đ�
 ## Các bước tiếp theo
 
 1. **Thẩm định** phần dịch nghĩa, nhất là Pháp Hoa, Kim Cang và Dược Sư mới dịch. Đây là việc cần người làm, và nên làm trước khi phổ biến rộng.
-2. **Tiếng người tụng cho 10 bài còn lại** (Pháp Hoa, Phổ Môn trọn phẩm và phần kệ, Kim Cang, Dược Sư, Pháp Cú, Từ Bi, Phước Đức, Lời sám hối và phát nguyện, Diệt định nghiệp chân ngôn), khi có bản ghi được phép dùng. Hiện các bài này nghe bằng máy đọc.
+2. **Tiếng người tụng cho 10 bài còn lại** (Pháp Hoa, Phổ Môn trọn phẩm và phần kệ, Kim Cang, Dược Sư, Pháp Cú, Từ Bi, Phước Đức, Lời sám hối và phát nguyện, Diệt định nghiệp chân ngôn), khi có bản ghi được phép dùng. Hiện các bài này nghe bằng máy đọc. Đã tìm trên Internet Archive tháng 12/2026: bộ Đàn Dược Sư 2011 của chùa Tầm Nguyên hầu hết là giảng pháp (dò mẫu, không thấy tụng kinh Dược Sư); vài bản tụng Pāli Việt chỉ do người đăng tự gắn nhãn phạm vi công cộng, chưa thấy người tụng cho phép, nên chưa dùng.
