@@ -1,0 +1,10 @@
+[
+ {"id":"sang","title":"Thời khóa sáng","minutes":20,"about":"Khai kinh, Chú Đại Bi, Bát Nhã Tâm Kinh, niệm Phật.","items":["huong-tan","tan-phat","quan-tuong","khai-kinh","dai-bi","bat-nha","niem-phat","tu-hoang","hoi-huong","tam-quy"]},
+ {"id":"toi","title":"Thời khóa tối: Kinh A Di Đà","minutes":45,"about":"Tụng trọn Kinh A Di Đà, Chú Vãng Sanh, niệm Phật, sám hối.","items":["huong-tan","tan-phat","quan-tuong","khai-kinh","a-di-da","vang-sanh","tan-di-da","niem-phat","sam-hoi-ke","hoi-huong","tam-quy"]},
+ {"id":"sam-hoi","title":"Nghi thức sám hối","minutes":25,"about":"Kệ sám hối, lời phát nguyện, chân ngôn diệt tội. Thường làm tối 14 và 30 âm lịch.","items":["huong-tan","tan-phat","quan-tuong","khai-kinh","sam-hoi-ke","sam-hoi-nguyen","that-phat","bat-nha","niem-phat","hoi-huong","tam-quy"]},
+ {"id":"cau-an","title":"Cầu an: Kệ Phổ Môn","minutes":25,"about":"Kệ Phổ Môn trong Kinh Pháp Hoa và Chú Đại Bi.","items":["huong-tan","tan-phat","quan-tuong","khai-kinh","dai-bi","pho-mon-ke","bat-nha","hoi-huong","tam-quy"]},
+ {"id":"vu-lan","title":"Vu Lan báo hiếu","minutes":30,"about":"Kinh Vu Lan Bồn và mười ân cha mẹ. Chánh lễ rằm tháng Bảy.","items":["huong-tan","tan-phat","quan-tuong","khai-kinh","vu-lan","bao-an-cha-me","vang-sanh","niem-phat","hoi-huong","tam-quy"]},
+ {"id":"dia-tang","title":"Niệm Địa Tạng, cầu siêu","minutes":25,"about":"Ôn 13 phẩm Kinh Địa Tạng, chân ngôn và Bát Nhã Tâm Kinh.","items":["huong-tan","quan-tuong","khai-kinh","dia-tang","diet-dinh-nghiep","bat-nha","vang-sanh","hoi-huong","tam-quy"]},
+ {"id":"phap-cu","title":"Đọc Kinh Pháp Cú","minutes":25,"about":"Đọc các câu kệ, chọn một câu mang theo trong ngày.","items":["khai-kinh","phap-cu","tu-hoang","hoi-huong"]},
+ {"id":"ngan","title":"Thời khóa ngắn","minutes":7,"about":"Cho ngày bận: sám hối, Bát Nhã, hồi hướng.","items":["khai-kinh","sam-hoi-ke","bat-nha","hoi-huong"]}
+]

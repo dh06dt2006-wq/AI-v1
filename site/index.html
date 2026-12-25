@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Thư viện kinh tụng</title>
+<meta name="claude:search" content="Thư viện kinh Phật tiếng Việt và thời khóa tụng niệm hằng ngày: sám hối, Kinh A Di Đà, Phổ Môn, Vu Lan, Địa Tạng, Pháp Cú, Chú Đại Bi. Người dùng xem ngày âm lịch, đọc theo nghi thức với chuông, cỡ chữ và cuộn tự động, tìm bài, đếm niệm Phật và ghi ngày đã tụng. Giao diện ao sen xanh thẫm với hoa sen hồng. Buddhist sutra library and daily chanting book.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d4739">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Philosopher:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<main id="home">
+  <header class="pond">
+    <div class="in">
+      <p id="date"></p>
+      <h1 id="hello">Thời khóa hôm nay</h1>
+      <p id="why"></p>
+      <div id="today"></div>
+    </div>
+    <svg id="lotus" viewBox="0 0 600 460" aria-hidden="true" preserveAspectRatio="xMidYMax slice">
+      <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0588f"/><stop offset="1" stop-color="#ffd3df"/></linearGradient>
+      <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d93672"/><stop offset="1" stop-color="#f99ebb"/></linearGradient></defs>
+      <circle cx="300" cy="190" r="170" fill="#ffc940"/>
+      <path d="M0 372h600v88H0z" fill="#0a3a2f"/>
+      <ellipse cx="110" cy="398" rx="150" ry="30" fill="#1f7a5a"/><ellipse cx="500" cy="410" rx="170" ry="34" fill="#1a6b4f"/><path d="M110 398l-60-26M110 398l80-22M110 398l-110 6M500 410l-70-28M500 410l80-26M500 410l-140 8" stroke="#0f5540" stroke-width="3"/>
+      <ellipse cx="300" cy="396" rx="190" ry="26" fill="#2a8f69"/>
+      <g fill="url(#g2)"><path d="M300 380C170 390 90 330 60 240c90 10 190 50 240 140z"/><path d="M300 380c130 10 210-50 240-140-90 10-190 50-240 140z"/><path d="M300 385C190 350 140 250 150 150c80 40 140 130 150 235z"/><path d="M300 385c110-35 160-135 150-235-80 40-140 130-150 235z"/></g>
+      <g fill="url(#g1)"><path d="M300 385C225 320 205 200 235 105c50 60 75 170 65 280z"/><path d="M300 385c75-65 95-185 65-280-50 60-75 170-65 280z"/><path d="M300 385c-55-90-50-220 0-310 50 90 55 220 0 310z"/><path d="M300 392C200 400 130 360 105 300c80-5 160 30 195 92z"/><path d="M300 392c100 8 170-32 195-92-80-5-160 30-195 92z"/></g>
+      <path d="M300 385c-22-90-20-210 0-290M300 390c-50-60-110-80-170-82M300 390c50-60 110-80 170-82" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>
+    </svg>
+  </header>
+
+  <section class="verse"><div class="in"><h2>Câu Pháp Cú hôm nay</h2><blockquote id="verse"></blockquote><a href="#kinh-phap-cu" id="versesrc"></a></div></section>
+
+  <section><div class="in two">
+    <div><h2>Bảy ngày trong tuần</h2><p class="sub">Lịch gợi ý, không phải quy định. Ngày 14, 30, rằm tháng Bảy âm lịch sẽ tự đổi bài.</p><ol id="week"></ol></div>
+    <div><h2>Niệm Phật</h2><div class="count"><button id="bead" aria-label="Thêm một niệm"><b id="n">0</b><span>Nam mô A Di Đà Phật</span></button>
+      <p id="round"></p><div class="row"><button id="undo">Bớt một</button><button id="zero">Đếm lại</button><button id="mo" aria-pressed="true">Tiếng mõ</button></div></div>
+      <h2 class="gap">28 ngày qua</h2><div id="log"></div><p class="sub" id="logtext"></p></div>
+  </div></section>
+
+  <section class="deep"><div class="in"><h2>Nghi thức tụng niệm</h2><div id="rites" class="grid"></div></div></section>
+
+  <section id="lib"><div class="in"><h2>Thư viện kinh</h2>
+    <label for="q">Tìm tên bài hoặc câu kinh, gõ không dấu cũng được</label><input id="q" type="search" placeholder="Ví dụ: quan the am" autocomplete="off">
+    <div id="list"></div></div></section>
+  <footer><div class="in"><p>Bản phiên âm giữa các chùa có thể khác nhau đôi chữ. Khi tụng cùng đại chúng, xin theo bản của chùa.</p><p>Dữ liệu đếm và ngày tụng chỉ lưu trên thiết bị này.</p></div></footer>
+</main>
+
+<main id="reader" hidden>
+  <nav><div class="in"><a href="#home" id="back">Trang chủ</a><span></span>
+    <button id="less" aria-label="Chữ nhỏ hơn">A−</button><button id="more" aria-label="Chữ lớn hơn">A+</button>
+    <button id="mean" aria-pressed="true">Nghĩa</button><button id="auto" aria-pressed="false">Tự cuộn</button>
+    <label id="spwrap" for="speed" hidden>Tốc độ <input id="speed" type="range" min="1" max="10" value="4"></label></div></nav>
+  <article id="art"></article>
+</main>
+<script src="lunar.js"></script><script src="app.js"></script>
+</body></html>
