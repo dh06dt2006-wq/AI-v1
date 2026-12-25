@@ -44,7 +44,8 @@ for ten in sys.argv[1:]:
         cot = [('Pāli', 'pali', 1), ('tiếng Anh', 'anh', 2), ('bản dịch', 'viet', 3)] if 'pali' in r else \
               [('phiên âm', 'viet', 2), ('nghĩa', 'nghia', 3)] if 'nghia' in r else [('bản dịch', 'viet', 2)]
         for nhan, khoa, i in cot:
-            if gon(chu(o[i])) != gon(r[khoa]): ra.append(f'  {nhan} cũ:  {gon(r[khoa])}\n  {nhan} mới: {gon(chu(o[i]))}')
+            goc_o = r[khoa] + ('\n' + r['ghi'] if khoa == 'pali' and r.get('ghi') else '')
+            if gon(chu(o[i])) != gon(goc_o): ra.append(f'  {nhan} cũ:  {gon(r[khoa])}\n  {nhan} mới: {gon(chu(o[i]))}')
         if 'han' in r and gon(r['han']) not in gon(chu(o[1])): ra.append('  chữ Hán có sửa: ' + gon(chu(o[1])))
         if gon(chu(o[-1])): ra.append('  ý kiến: ' + gon(chu(o[-1])))
         for c in tr.iter(W + 'commentReference'): ra.append('  ghi chú lề: ' + goi.get(c.get(W + 'id'), '?'))

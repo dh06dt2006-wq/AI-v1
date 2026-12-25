@@ -123,7 +123,7 @@ about: Những câu kệ ngắn Đức Phật dạy, chia 26 phẩm. Bản này 
 
 (53) Như từ một đống hoa kết được nhiều tràng hoa, đã sinh làm người nên làm nhiều việc lành.
 
-(54) Hương hoa không bay ngược gió. Hương người đức hạnh bay ngược gió, tỏa khắp mọi phương.
+(54) Hương hoa, hương chiên-đàn, già-la, hoa nhài đều không bay ngược gió. Hương người đức hạnh bay ngược gió, tỏa khắp mọi phương.
 
 (55) Chiên-đàn, già-la, hoa sen, hoa nhài: giữa các thứ hương ấy, hương đức hạnh là cao nhất.
 
@@ -141,7 +141,7 @@ about: Những câu kệ ngắn Đức Phật dạy, chia 26 phẩm. Bản này 
 
 (61) Trên đường đi, nếu không gặp người hơn mình hay bằng mình, hãy vững chí đi một mình; không có bạn đồng hành nơi kẻ ngu.
 
-(62) “Con ta, của ta”, kẻ ngu lo khổ như thế. Chính ta còn không phải của ta, nói gì con, nói gì của.
+(62) “Con ta, của cải ta”, kẻ ngu lo khổ như thế. Chính ta còn không phải của ta, nói gì con, nói gì của cải.
 
 (63) Người ngu biết mình ngu, nhờ vậy là có trí. Người ngu tưởng mình trí mới thật đáng gọi là ngu.
 
@@ -495,7 +495,7 @@ about: Những câu kệ ngắn Đức Phật dạy, chia 26 phẩm. Bản này 
 
 (226) Người luôn tỉnh thức, ngày đêm tu học, hướng về Niết-bàn, lậu hoặc sẽ dứt sạch.
 
-(227) Này A-tu-la, đây là chuyện xưa, không phải chỉ ngày nay: ngồi im bị chê, nói nhiều bị chê, nói vừa phải cũng bị chê. Ở đời không ai không bị chê.
+(227) Này Atula, đây là chuyện xưa, không phải chỉ ngày nay: ngồi im bị chê, nói nhiều bị chê, nói vừa phải cũng bị chê. Ở đời không ai không bị chê.
 
 (228) Xưa không có, sau không có, nay cũng không có người chỉ bị chê hay chỉ được khen.
 
@@ -817,7 +817,7 @@ about: Những câu kệ ngắn Đức Phật dạy, chia 26 phẩm. Bản này 
 
 (379) Hãy tự khuyên mình, tự xét mình. Tỳ-kheo tự giữ mình, có chánh niệm, sẽ sống an vui.
 
-(380) Chính mình là chỗ nương của mình, chính mình là nơi đi đến của mình. Vậy hãy tự điều phục như người buôn ngựa chăm ngựa hay.
+(380) Chính mình là chỗ nương của mình, ai khác làm chỗ nương được? Chính mình là nơi đi đến của mình. Vậy hãy tự điều phục như người buôn ngựa chăm ngựa hay.
 
 (381) Tỳ-kheo nhiều hoan hỷ, tin sâu lời Phật dạy, đạt đến cảnh an tịnh, niềm vui khi các hành lắng yên.
 

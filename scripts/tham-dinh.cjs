@@ -35,7 +35,7 @@ function tablePali(rows) {
   const cols = [900, 3900, 3500, 4000, 2538], names = ['Mã', 'Pāli', 'Tiếng Anh (Sujato)', 'Bản dịch', 'Ý kiến, sửa'];
   return new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: cols, layout: TableLayoutType.FIXED, borders, rows: [
     new TableRow({ tableHeader: true, cantSplit: true, children: names.map((n, i) => cell([p([run(n, { bold: true })])], cols[i], { shading: { type: ShadingType.CLEAR, color: 'auto', fill: 'EFE6D6' } })) }),
-    ...rows.map(r => new TableRow({ cantSplit: r.viet.length < 900, children: [cell([p([run(r.ma, { size: 19, color: '444444' })])], cols[0]), cell(text(r.pali), cols[1]), cell(text(r.anh), cols[2]), cell(text(r.viet), cols[3]), cell([p('')], cols[4])] }))] });
+    ...rows.map(r => new TableRow({ cantSplit: r.viet.length < 900, children: [cell([p([run(r.ma, { size: 19, color: '444444' })])], cols[0]), cell([...text(r.pali), ...(r.ghi ? [p([run(r.ghi, { italics: true, size: 19, color: '444444' })])] : [])], cols[1]), cell(text(r.anh), cols[2]), cell(text(r.viet), cols[3]), cell([p('')], cols[4])] }))] });
 }
 function table(rows, am) {
   if ('pali' in rows[0]) return tablePali(rows);
