@@ -28,7 +28,7 @@ Bấy giờ, Phật truyền chúng Tăng mười phương trước hết vì gi
 
 ## Mẹ được thoát khổ
 
-Bấy giờ Tỳ-kheo Mục Liên cùng chúng đại Bồ-tát đều rất vui mừng, tiếng buồn khóc của Mục Liên dứt hẳn. Ngay ngày hôm ấy, mẹ của Mục Liên thoát khỏi khổ ngạ quỷ của cả một kiếp.
+Bấy giờ Tỳ-kheo Mục Liên cùng chúng đại Bồ-tát trong đại hội này đều rất vui mừng, tiếng buồn khóc của Mục Liên dứt hẳn. Ngay ngày hôm ấy, mẹ của Mục Liên thoát khỏi khổ ngạ quỷ của cả một kiếp.
 
 Mục Liên lại bạch Phật: “Cha mẹ sinh ra con được nhờ sức công đức Tam Bảo, vì nhờ sức oai thần của chúng Tăng. Đời sau, tất cả đệ tử Phật, ai thực hành hiếu thuận, cũng nên dâng bồn Vu Lan này để cứu độ cha mẹ hiện tại cho đến cha mẹ bảy đời, có được chăng?”
 

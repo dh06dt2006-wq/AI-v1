@@ -126,7 +126,7 @@ Hoặc gặp khổ nạn vua quan, sắp chịu hình phải chết, nhờ sức
 
 Hoặc bị tù, gông xiềng, tay chân bị cùm trói, nhờ sức niệm Quán Âm, bỗng chốc được giải thoát.
 
-Bùa chú, các thuốc độc, có kẻ muốn hại thân, nhờ sức niệm Quán Âm, tai hại trở về nơi gốc.
+Bùa chú, các thuốc độc, có kẻ muốn hại thân, nhờ sức niệm Quán Âm, tai hại trở lại chính kẻ ấy.
 
 Hoặc gặp la-sát dữ, rồng độc, các loài quỷ, nhờ sức niệm Quán Âm, chúng đều không dám hại.
 
@@ -242,7 +242,7 @@ Chú trớ chư độc dược,
 Sở dục hại thân giả,
 Niệm bỉ Quán Âm lực,
 Hoàn trước ư bổn nhân.
-= Bùa chú, các thuốc độc, có kẻ muốn hại thân, nhờ sức niệm Quán Âm, tai hại trở về nơi gốc.
+= Bùa chú, các thuốc độc, có kẻ muốn hại thân, nhờ sức niệm Quán Âm, tai hại trở lại chính kẻ ấy.
 
 Hoặc ngộ ác la-sát,
 Độc long chư quỷ đẳng,

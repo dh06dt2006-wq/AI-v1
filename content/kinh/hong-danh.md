@@ -264,7 +264,7 @@ Như thị vô lượng công đức hải,
 Ngã kim giai tất tận hồi hướng,
 Sở hữu chúng sanh thân khẩu ý,
 Kiến hoặc đàn báng ngã pháp đẳng.
-= Biển công đức vô lượng như thế, nay con đều hồi hướng hết. Bao nhiêu chúng sinh nơi thân, miệng, ý, do thấy sai lầm, chê bai, chấp ngã, chấp pháp.
+= Biển công đức vô lượng như thế, nay con đều hồi hướng hết. Bao nhiêu nghiệp chúng sinh gây ra nơi thân, miệng, ý, do thấy sai lầm, chê bai, chấp ngã, chấp pháp:
 
 Như thị nhứt thiết chư nghiệp chướng,
 Tất giai tiêu diệt tận vô dư,

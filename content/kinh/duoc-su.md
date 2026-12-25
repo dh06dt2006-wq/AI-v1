@@ -104,7 +104,7 @@ Lại nên nhớ công đức bổn nguyện của Như Lai ấy, đọc tụng 
 
 Nếu lại có người bỗng gặp mộng dữ, thấy các tướng ác, hoặc chim lạ đến đậu, hoặc nơi ở hiện ra trăm điều quái lạ; người ấy nếu đem các đồ dùng tốt đẹp cung kính cúng dường đức Thế Tôn Dược Sư Lưu Ly Quang Như Lai ấy, thì mộng dữ, tướng ác, các điều không lành đều ẩn mất, không thể làm hại.
 
-Hoặc có nỗi sợ về nước, lửa, dao, thuốc độc, vách treo hiểm trở, voi dữ, sư tử, cọp, sói, gấu, rắn độc, bò cạp, rết, nhiều chân, ruồi muỗi; nếu có thể chí tâm nhớ nghĩ đức Phật ấy, cung kính cúng dường, tất cả sợ hãi đều được giải thoát. Nếu nước khác xâm lấn, trộm cướp nổi loạn, nhớ nghĩ cung kính đức Như Lai ấy cũng đều giải thoát. (o)
+Hoặc có nỗi sợ về nước, lửa, dao, thuốc độc, vách treo hiểm trở, voi dữ, sư tử, cọp, sói, gấu, rắn độc, bò cạp, rết, cuốn chiếu, ruồi muỗi; nếu có thể chí tâm nhớ nghĩ đức Phật ấy, cung kính cúng dường, tất cả sợ hãi đều được giải thoát. Nếu nước khác xâm lấn, trộm cướp nổi loạn, nhớ nghĩ cung kính đức Như Lai ấy cũng đều giải thoát. (o)
 
 Lại nữa, Mạn Thù Thất Lợi! Nếu có thiện nam, thiện nữ lòng tin trong sạch, cho đến trọn đời không thờ các vị trời khác, chỉ một lòng quy y Phật, Pháp, Tăng, thọ trì giới cấm, hoặc năm giới, mười giới, bốn trăm giới Bồ-tát, hai trăm năm mươi giới Tỳ-kheo, năm trăm giới Tỳ-kheo-ni; trong những giới đã thọ hoặc có hủy phạm, sợ đọa cõi ác, nếu có thể chuyên niệm danh hiệu đức Phật ấy, cung kính cúng dường, chắc chắn không chịu sinh vào ba cõi ác.
 
@@ -146,7 +146,7 @@ A Nan! Nếu hoàng hậu, phi tần, công chúa, thái tử, vương tử, đ�
 
 ## Chín thứ chết oan
 
-Bấy giờ, A Nan hỏi Bồ-tát Cứu Thoát: “Thưa thiện nam tử! Vì sao mạng đã hết mà có thể tăng thêm?”
+Bấy giờ, A Nan hỏi Bồ-tát Cứu Thoát: “Thưa thiện nam tử! Làm sao mạng đã hết mà có thể tăng thêm?”
 
 Bồ-tát Cứu Thoát đáp: “Thưa Đại đức! Ngài há không nghe Như Lai nói có chín thứ chết oan sao? Vì vậy khuyên tạo phan đèn nối mạng, tu các phước đức. Nhờ tu phước nên trọn thọ mạng mình, không trải qua khổ nạn.”
 

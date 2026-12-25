@@ -22,7 +22,7 @@ Phật dạy: “Lành thay! Lành thay! Tu Bồ Đề! Đúng như lời ông n
 
 ## 3. Chánh tông của Đại thừa
 
-Phật bảo Tu Bồ Đề: “Các đại Bồ-tát nên hàng phục tâm mình như thế này: ‘Tất cả các loài chúng sinh, hoặc sinh bằng trứng, hoặc sinh bằng thai, hoặc sinh nơi ẩm ướt, hoặc hóa sinh; hoặc có sắc, hoặc không sắc; hoặc có tưởng, hoặc không tưởng, hoặc chẳng phải có tưởng chẳng phải không tưởng, Ta đều khiến vào Vô dư Niết-bàn mà được diệt độ. Diệt độ vô lượng, vô số, vô biên chúng sinh như thế, mà thật không có chúng sinh nào được diệt độ.’
+Phật bảo Tu Bồ Đề: “Các đại Bồ-tát nên hàng phục tâm mình như thế này: ‘Tất cả các loài chúng sinh, hoặc sinh bằng trứng, hoặc sinh bằng thai, hoặc sinh nơi ẩm ướt, hoặc hóa sinh; hoặc có sắc, hoặc không sắc; hoặc có tưởng, hoặc không tưởng, hoặc chẳng phải có tưởng chẳng phải không tưởng, ta đều khiến vào Vô dư Niết-bàn mà được diệt độ. Diệt độ vô lượng, vô số, vô biên chúng sinh như thế, mà thật không có chúng sinh nào được diệt độ.’
 
 Vì sao? Tu Bồ Đề! Nếu Bồ-tát còn tướng ta, tướng người, tướng chúng sinh, tướng thọ mạng thì chẳng phải Bồ-tát. (o)
 
@@ -305,11 +305,11 @@ không thể thấy Như Lai. (o)
 
 “Tu Bồ Đề! Nếu ông nghĩ rằng ‘Như Lai không do tướng đầy đủ mà được Vô thượng Chánh đẳng Chánh giác’, Tu Bồ Đề! Chớ nghĩ rằng ‘Như Lai không do tướng đầy đủ mà được Vô thượng Chánh đẳng Chánh giác’.
 
-Tu Bồ Đề! Nếu ông nghĩ rằng ‘Người phát tâm Vô thượng Chánh đẳng Chánh giác nói các pháp là đoạn diệt’, chớ nghĩ như thế. Vì sao? Người phát tâm Vô thượng Chánh đẳng Chánh giác đối với pháp không nói tướng đoạn diệt.
+Tu Bồ Đề! Nếu ông nghĩ rằng ‘Người phát tâm Vô thượng Chánh đẳng Chánh giác nói tướng đoạn diệt của các pháp’, chớ nghĩ như thế. Vì sao? Người phát tâm Vô thượng Chánh đẳng Chánh giác đối với pháp không nói tướng đoạn diệt.
 
 ## 28. Không nhận, không tham
 
-Tu Bồ Đề! Nếu Bồ-tát đem bảy báu đầy những thế giới nhiều như cát sông Hằng mà bố thí; lại có người biết tất cả pháp là vô ngã, thành tựu được pháp nhẫn, thì vị Bồ-tát này hơn công đức vị Bồ-tát trước được. Tu Bồ Đề! Vì các Bồ-tát không nhận phước đức.”
+Tu Bồ Đề! Nếu Bồ-tát đem bảy báu đầy những thế giới nhiều như cát sông Hằng mà bố thí; lại có người biết tất cả pháp là vô ngã, thành tựu được pháp nhẫn, thì công đức của vị Bồ-tát này hơn công đức vị Bồ-tát trước được. Tu Bồ Đề! Vì các Bồ-tát không nhận phước đức.”
 
 Tu Bồ Đề bạch Phật: “Bạch Thế Tôn! Thế nào là Bồ-tát không nhận phước đức?”
 
