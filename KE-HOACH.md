@@ -17,7 +17,10 @@ Một thư viện kinh tiếng Việt mở ra là tụng được ngay: biết h
 |---|---|---|
 | Kinh A Di Đà | Trọn kinh, Hán Việt và nghĩa | Từng chữ, T366 |
 | Kinh Vu Lan Bồn | Trọn kinh, bản dịch nghĩa | T685 |
-| Kinh Pháp Hoa | Trọn phẩm Phổ Môn (văn xuôi và kệ); tóm lược 28 phẩm | Kệ Hán Việt: từng chữ, T262. Văn xuôi: dịch từ T262 |
+| Kinh Pháp Hoa | Đủ 28 phẩm, bản dịch nghĩa; kệ Phổ Môn có thêm âm Hán Việt | Dịch từ T262; đã đếm so số câu kệ, tên riêng, con số từng phẩm. Kệ Phổ Môn: từng chữ |
+| Kinh Kim Cang | Đủ 32 phần, bản dịch nghĩa | Dịch từ T235 |
+| Kinh Dược Sư | Trọn kinh, bản dịch nghĩa. Bản T450 không có bài chú Dược Sư | Dịch từ T450 |
+| Hồng Danh Bửu Sám | Trọn nghi thức, Hán Việt và nghĩa | Từng chữ |
 | Kinh Địa Tạng | Trọn 13 phẩm, bản dịch nghĩa | Từng đoạn, T412 |
 | Kinh Pháp Cú | Đủ 423 kệ, 26 phẩm | Pāli, SuttaCentral |
 | Kinh Từ Bi, Kinh Phước Đức | Trọn bài | Pāli, SuttaCentral |
@@ -40,6 +43,7 @@ Một thư viện kinh tiếng Việt mở ra là tụng được ngay: biết h
 | Rằm tháng Bảy | Vu Lan báo hiếu |
 | 19/2, 19/6, 19/9 âm lịch | Trọn phẩm Phổ Môn (vía Quán Thế Âm) |
 | 30/7 âm lịch | Kinh Địa Tạng (vía Địa Tạng) |
+| 30/9 âm lịch | Kinh Dược Sư (vía Phật Dược Sư) |
 | 17/11 âm lịch | Kinh A Di Đà (vía Phật A Di Đà) |
 
 Ngày âm lịch được ưu tiên hơn ngày trong tuần. Người dùng đổi lịch tuần ở trang Thời khóa riêng. Lịch gợi ý và ngày vía nằm ở `WEEK`, `FEAST`, `plan()` trong `site/app.js`; ngày vía theo tập quán chùa Việt, mỗi nơi có thể khác.
@@ -55,8 +59,5 @@ Ngày âm lịch được ưu tiên hơn ngày trong tuần. Người dùng đ�
 
 ## Các bước tiếp theo
 
-1. **Thẩm định** phần dịch nghĩa. Đây là việc cần người làm, và nên làm trước khi phổ biến rộng.
-2. **Kinh Pháp Hoa trọn bộ**, làm từng phẩm từ T262. Còn 27 phẩm; nên bắt đầu với Phương Tiện và Như Lai Thọ Lượng.
-3. **Thêm kinh:** Dược Sư, Kim Cang, Hồng Danh Bửu Sám 108 lạy.
-4. **Đối chiếu nốt** Diệt định nghiệp chân ngôn (chưa tìm thấy trong CBETA), Tán Phật, Tứ hoằng, Thất Phật.
-5. **Âm thanh tụng mẫu**, nếu có bản ghi được phép dùng.
+1. **Thẩm định** phần dịch nghĩa, nhất là Pháp Hoa, Kim Cang và Dược Sư mới dịch. Đây là việc cần người làm, và nên làm trước khi phổ biến rộng.
+2. **Âm thanh tụng mẫu**, nếu có bản ghi được phép dùng.
