@@ -16,6 +16,10 @@ python3 -m http.server -d site    # mở http://localhost:8000
 
 Đưa thư mục `site/` lên bất kỳ nơi chứa web tĩnh nào (HTTPS) là dùng được, sau lần mở đầu đọc được cả khi mất mạng.
 
+## Đưa lên GitHub Pages
+
+Vào Settings → Pages, mục Source chọn **GitHub Actions** (làm một lần). Sau đó mỗi lần nhánh `main` thay đổi, `.github/workflows/pages.yml` tự dựng và đưa `site/` lên. Trang GitHub Pages ai có địa chỉ cũng xem được, kể cả khi kho riêng tư.
+
 ## Thêm một bài
 
 ```
