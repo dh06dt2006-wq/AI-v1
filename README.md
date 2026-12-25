@@ -35,4 +35,4 @@ Câu kinh. (o)
 = Nghĩa của câu kinh.
 ```
 
-`(o)` là tiếng chuông. `kind`: `hanviet`, `chu`, `dich`, `tomluoc`, `soanmoi`. Nhiều bài trong một tệp ngăn nhau bằng dòng `===`. Sửa xong thì chạy lại lệnh build.
+`(o)` là tiếng chuông. `kind`: `hanviet`, `chu`, `dich`, `tomluoc`, `soanmoi`. Thêm `chapters: true` cho kinh dài: mỗi `## ` thành một phẩm, dòng `> ` ngay sau là lời tóm lược trong mục lục. Nhiều bài trong một tệp ngăn nhau bằng dòng `===`. Sửa xong thì chạy lại lệnh build.

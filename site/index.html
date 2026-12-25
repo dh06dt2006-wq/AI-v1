@@ -28,14 +28,20 @@
       <path d="M300 385c-22-90-20-210 0-290M300 390c-50-60-110-80-170-82M300 390c50-60 110-80 170-82" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>
     </svg>
   </header>
+  <div class="strip"><div class="in" id="resume"></div></div>
 
   <section class="verse"><div class="in"><h2>Câu Pháp Cú hôm nay</h2><blockquote id="verse"></blockquote><a href="#kinh-phap-cu" id="versesrc"></a></div></section>
 
   <section><div class="in two">
-    <div><h2>Bảy ngày trong tuần</h2><p class="sub">Lịch gợi ý, không phải quy định. Ngày 14, 30, rằm tháng Bảy âm lịch sẽ tự đổi bài.</p><ol id="week"></ol></div>
+    <div><h2>Bảy ngày trong tuần</h2><p class="sub">Lịch gợi ý, không phải quy định. Ngày 14, rằm, cuối tháng âm lịch và ngày vía sẽ tự đổi bài. <a href="#rieng">Đổi lịch tuần</a></p><ol id="week"></ol></div>
     <div><h2>Niệm Phật</h2><div class="count"><button id="bead" aria-label="Thêm một niệm"><b id="n">0</b><span>Nam mô A Di Đà Phật</span></button>
-      <p id="round"></p><div class="row"><button id="undo">Bớt một</button><button id="zero">Đếm lại</button><button id="mo" aria-pressed="true">Tiếng mõ</button></div></div>
-      <h2 class="gap">28 ngày qua</h2><div id="log"></div><p class="sub" id="logtext"></p></div>
+      <p id="round"></p><div class="row"><button id="undo">Bớt một</button><button id="zero">Đếm lại</button><button id="mo" aria-pressed="true">Tiếng mõ</button></div></div></div>
+  </div></section>
+
+  <section class="cal"><div class="in two">
+    <div><div class="calhead"><button id="prev" aria-label="Tháng trước">‹</button><h2 id="month"></h2><button id="next" aria-label="Tháng sau">›</button></div>
+      <p class="sub" id="lunaryear"></p><div id="cal"></div></div>
+    <div><div id="day" aria-live="polite"></div><p class="sub" id="logtext"></p></div>
   </div></section>
 
   <section class="deep"><div class="in"><h2>Nghi thức tụng niệm</h2><div id="rites" class="grid"></div></div></section>
@@ -44,6 +50,32 @@
     <label for="q">Tìm tên bài hoặc câu kinh, gõ không dấu cũng được</label><input id="q" type="search" placeholder="Ví dụ: quan the am" autocomplete="off">
     <div id="list"></div></div></section>
   <footer><div class="in"><p>Bản phiên âm giữa các chùa có thể khác nhau đôi chữ. Khi tụng cùng đại chúng, xin theo bản của chùa.</p><p>Dữ liệu đếm và ngày tụng chỉ lưu trên thiết bị này.</p></div></footer>
+</main>
+
+<main id="mine" hidden>
+  <nav><div class="in"><a href="#home">Trang chủ</a></div></nav>
+  <article>
+    <header><h1>Thời khóa riêng</h1><p>Soạn nghi thức của mình, đổi lịch tuần, đặt giờ nhắc và sao lưu dữ liệu.</p></header>
+    <h2>Soạn nghi thức</h2>
+    <ul id="own"></ul>
+    <form id="ed">
+      <label for="edname">Tên nghi thức</label><input id="edname" maxlength="60" required placeholder="Ví dụ: Thời khóa của gia đình">
+      <label for="edcopy">Chép từ nghi thức có sẵn</label><select id="edcopy"></select>
+      <ol id="editems"></ol>
+      <label for="edadd">Thêm bài</label><div class="row l"><select id="edadd"></select><button type="button" id="edplus">Thêm</button></div>
+      <p id="edmsg" role="status"></p>
+      <div class="row l"><button class="main">Lưu nghi thức</button><button type="button" id="ednew">Soạn bài khác</button></div>
+    </form>
+    <h2>Lịch tuần của tôi</h2><p class="sub">Ngày sám hối, rằm, mùng một và ngày vía vẫn được ưu tiên.</p>
+    <div id="myweek"></div><div class="row l"><button id="weekreset">Dùng lại lịch gợi ý</button></div>
+    <h2>Nhắc giờ tụng</h2><p class="sub">Trang này không tự gửi thông báo được, nên lời nhắc đặt trong lịch của điện thoại.</p>
+    <label for="time">Giờ tụng mỗi ngày</label><input id="time" type="time">
+    <div class="row l"><a class="btn" id="gcal" target="_blank" rel="noopener">Thêm vào Google Lịch</a><button id="ics">Tải tệp lịch (.ics)</button></div>
+    <p class="sub" id="icsnote">Tệp .ics có lời nhắc hằng ngày, thêm ngày sám hối và ngày vía âm lịch trong một năm tới.</p>
+    <h2>Sao lưu</h2><p class="sub">Dữ liệu chỉ nằm trên thiết bị này. Chép đoạn chữ dưới đây cất đi, hoặc dán vào thiết bị khác rồi bấm Khôi phục.</p>
+    <label for="bak">Dữ liệu sao lưu</label><textarea id="bak" rows="5" spellcheck="false"></textarea>
+    <div class="row l"><button id="bakcopy">Chép</button><button id="bakload">Khôi phục, thay dữ liệu hiện tại</button></div><p id="bakmsg" role="status"></p>
+  </article>
 </main>
 
 <main id="reader" hidden>

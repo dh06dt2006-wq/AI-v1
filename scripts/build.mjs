@@ -17,12 +17,14 @@ function parse(raw, file) {
   for (const k of ['id', 'title', 'group', 'source', 'kind']) if (!t[k]) fail(`${file}: thiếu "${k}"`);
   if (!KINDS.includes(t.kind)) fail(`${t.id}: kind lạ "${t.kind}"`);
   t.full = t.full === 'true';
+  t.chapters = t.chapters === 'true';
   t.blocks = m[2].trim().split(/\n\s*\n/).map(b => {
     if (b.startsWith('## ')) return { h: b.slice(3) };
     if (b.startsWith('> ')) return { n: b.slice(2) };
     const [p, nghia] = b.split(/\n= /);
     return nghia ? { p, v: nghia } : { p };
   });
+  if (t.chapters && !t.blocks[0].h) fail(`${t.id}: bài chia phẩm phải mở đầu bằng "## "`);
   return t;
 }
 

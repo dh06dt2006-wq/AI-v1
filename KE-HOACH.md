@@ -17,9 +17,10 @@ Một thư viện kinh tiếng Việt mở ra là tụng được ngay: biết h
 |---|---|---|
 | Kinh A Di Đà | Trọn kinh, Hán Việt và nghĩa | Từng chữ, T366 |
 | Kinh Vu Lan Bồn | Trọn kinh, bản dịch nghĩa | T685 |
-| Kinh Pháp Hoa | Trọn kệ Phổ Môn; tóm lược 28 phẩm | Kệ: từng chữ, T262 |
-| Kinh Địa Tạng | Tóm lược 13 phẩm | Tên phẩm, T412 |
-| Kinh Pháp Cú | 52 trên 423 kệ | Pāli, SuttaCentral |
+| Kinh Pháp Hoa | Trọn phẩm Phổ Môn (văn xuôi và kệ); tóm lược 28 phẩm | Kệ Hán Việt: từng chữ, T262. Văn xuôi: dịch từ T262 |
+| Kinh Địa Tạng | Trọn 13 phẩm, bản dịch nghĩa | Từng đoạn, T412 |
+| Kinh Pháp Cú | Đủ 423 kệ, 26 phẩm | Pāli, SuttaCentral |
+| Kinh Từ Bi, Kinh Phước Đức | Trọn bài | Pāli, SuttaCentral |
 | Bát Nhã Tâm Kinh, Chú Đại Bi | Trọn bài | Từng chữ, T251 và T1060 |
 | Sám hối, khai kinh, hồi hướng, tam quy... | Trọn bài | Phần lớn; xem ghi chú từng bài |
 
@@ -31,20 +32,31 @@ Một thư viện kinh tiếng Việt mở ra là tụng được ngay: biết h
 | Thứ hai, thứ sáu | Kinh A Di Đà |
 | Thứ ba | Kệ Phổ Môn, cầu an |
 | Thứ tư | Sám hối |
-| Thứ năm | Kinh Pháp Cú |
-| Thứ bảy | Địa Tạng, cầu siêu |
+| Thứ năm | Kinh Pháp Cú, mỗi lần một phẩm |
+| Thứ bảy | Kinh Địa Tạng, mỗi lần một phẩm |
 | Chủ nhật | Vu Lan, nhớ ơn cha mẹ |
 | 14 và cuối tháng âm lịch | Sám hối |
 | Mùng một và rằm | Kệ Phổ Môn |
 | Rằm tháng Bảy | Vu Lan báo hiếu |
+| 19/2, 19/6, 19/9 âm lịch | Trọn phẩm Phổ Môn (vía Quán Thế Âm) |
+| 30/7 âm lịch | Kinh Địa Tạng (vía Địa Tạng) |
+| 17/11 âm lịch | Kinh A Di Đà (vía Phật A Di Đà) |
 
-Ngày âm lịch được ưu tiên hơn ngày trong tuần. Sửa lịch ở `plan()` và `WEEK` trong `site/app.js`.
+Ngày âm lịch được ưu tiên hơn ngày trong tuần. Người dùng đổi lịch tuần ở trang Thời khóa riêng. Lịch gợi ý và ngày vía nằm ở `WEEK`, `FEAST`, `plan()` trong `site/app.js`; ngày vía theo tập quán chùa Việt, mỗi nơi có thể khác.
+
+## Chức năng đã có
+
+- Thời khóa trong ngày, lịch bảy ngày, lịch tháng âm dương với ngày vía và ngày trai
+- Kinh dài chia phẩm, có mục lục; nghi thức tự chuyển sang phẩm kế sau khi hoàn mãn
+- Đọc tiếp chỗ dang dở, lưu bài, tìm không dấu tới đúng đoạn
+- Chuông, mõ, đếm niệm Phật, tự cuộn, cỡ chữ, ẩn hiện nghĩa
+- Soạn nghi thức riêng, đổi lịch tuần, nhắc giờ bằng lịch điện thoại, sao lưu và khôi phục
+- Đọc khi mất mạng (bản đặt trên web riêng)
 
 ## Các bước tiếp theo
 
-1. **Pháp Cú đủ 423 kệ.** Nguồn Pāli đã truy cập được.
-2. **Kinh Địa Tạng trọn bộ**, 13 phẩm, từ T412.
-3. **Kinh Pháp Hoa trọn bộ**, làm từng phẩm: bắt đầu với Phổ Môn (văn xuôi), Phương Tiện, Như Lai Thọ Lượng.
-4. **Thêm kinh:** Dược Sư, Kim Cang, Phước Đức, Từ Bi, Hồng Danh Bửu Sám 108 lạy.
-5. **Thẩm định** phần nghĩa.
-6. **Âm thanh tụng mẫu**, nếu có bản ghi được phép dùng.
+1. **Thẩm định** phần dịch nghĩa. Đây là việc cần người làm, và nên làm trước khi phổ biến rộng.
+2. **Kinh Pháp Hoa trọn bộ**, làm từng phẩm từ T262. Còn 27 phẩm; nên bắt đầu với Phương Tiện và Như Lai Thọ Lượng.
+3. **Thêm kinh:** Dược Sư, Kim Cang, Hồng Danh Bửu Sám 108 lạy.
+4. **Đối chiếu nốt** Diệt định nghiệp chân ngôn (chưa tìm thấy trong CBETA), Tán Phật, Tứ hoằng, Thất Phật.
+5. **Âm thanh tụng mẫu**, nếu có bản ghi được phép dùng.

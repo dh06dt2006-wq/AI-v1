@@ -41,10 +41,6 @@ ol{list-style:none;margin:16px 0 0;padding:0}
 #bead b{font:700 56px/1 Philosopher,serif}#bead span{font-size:13px}
 #bead:active{background:var(--line)}
 .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
-.gap{margin-top:36px}
-#log{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;margin:14px 0 8px}
-#log i{aspect-ratio:1;border-radius:50% 0 50% 50%;transform:rotate(-45deg) scale(.8);background:var(--line)}
-#log i.on{background:var(--pink)}
 
 .deep{background:var(--pond);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-top:20px}
@@ -92,3 +88,38 @@ nav label{position:absolute;inset:100% 0 auto;width:auto;background:var(--pond);
 .pond{background:linear-gradient(var(--pond) 81%,#0a3a2f 81%)}
 @media(max-width:760px){.pond{background:var(--pond)}}
 @media(max-width:480px){nav button{padding:0 9px;font-size:14px}nav .in{gap:4px}nav a{font-size:14px}}
+
+.strip{background:#0a3a2f;color:#fff}#resume{display:grid;font-size:15px;padding-block:16px 20px}#resume:empty{display:none}#resume p{color:var(--sun);font-weight:500}
+#resume a{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:44px;border-bottom:1px solid #ffffff40;text-decoration:none}#resume small{flex:none}
+.cal{background:var(--field)}
+.calhead{display:flex;align-items:center;gap:12px}.calhead h2{flex:1;text-align:center}.calhead button{width:44px;padding:0;font-size:22px}
+#lunaryear{text-align:center}
+#cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px;text-align:center}
+#cal b{font-size:14px;font-weight:500;color:var(--soft)}
+#cal button{position:relative;padding:4px 0;min-height:54px;border:2px solid transparent;border-radius:10px;font-weight:600;line-height:1.25}
+#cal small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+#cal .sp small{color:var(--pink);font-weight:600}
+#cal .feast{background:var(--sun);color:#13251f}#cal .feast small{color:#13251f}
+#cal .now{border-color:var(--pink)}#cal [aria-pressed=true]{border-color:currentColor}
+#cal .on::after{content:"";position:absolute;right:5px;top:5px;width:10px;height:10px;background:var(--pink);border-radius:50% 0 50% 50%;transform:rotate(-45deg)}
+#cal .feast.on::after{background:#c4215f}
+#day{display:grid;gap:10px;justify-items:start;margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border:1px solid var(--line);border-radius:22px;background:var(--bg);text-decoration:none;font-weight:500}
+.cal .btn{background:var(--pond);color:#fff;border-color:transparent}
+.main{background:var(--pond);color:#fff;border-color:transparent}
+.row.l{justify-content:flex-start}
+.grid .add{background:transparent;border:2px dashed #ffffff80}
+.chaps{margin:0}.chaps a{display:block;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.chaps a:hover b{text-decoration:underline}
+.chaps b{font-weight:600;font-size:17px}.chaps span{display:block;font-size:15px}.chaps small{color:var(--soft);font-size:14px}
+.turn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:48px;font-size:16px}
+select,textarea,#edname,#time{width:100%;max-width:100%;min-height:46px;padding:8px 12px;border:1px solid var(--soft);border-radius:10px;background:var(--bg);color:inherit;font:inherit;font-size:16px}
+#time{width:auto}article>label,form>label{display:block;margin-top:16px}section>label{display:block;margin-top:14px}
+#mine article{font-size:16px}#mine h2{margin-bottom:10px}
+#own,#editems{list-style:none;margin:0;padding:0}
+#own li,#editems li{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding:6px 0}#own a,#editems span{flex:1}
+#editems{margin-top:14px}#editems button{padding:0 14px}button:disabled{opacity:.4;cursor:default}
+.row.l select{flex:1;width:auto}
+#myweek label{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:10px;margin-top:8px;color:inherit}
+#edmsg,#bakmsg{min-height:1.6em;margin-top:10px;font-weight:500}
+@media print{#home,#mine,.turn{display:none}}
